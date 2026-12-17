@@ -83,6 +83,13 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
 .full{grid-column:1/-1}
 .voice{border-top:1px solid var(--ln);padding-top:14px;margin-top:6px}
 .plist{display:grid;gap:8px;max-height:55vh;overflow:auto}
+#learnDlg .card{max-height:calc(100vh - 32px);overflow:auto}
+.lh{margin:6px 0 0;font:700 14px Sora,Inter,sans-serif;color:var(--mut)}
+.exl{display:grid;gap:8px}
+.exi{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #ffffff1a;border-radius:12px;background:#ffffff08}
+.exi div{flex:1;min-width:0}.exi b{display:block}.exi small{color:var(--mut);display:block;line-height:1.35}
+.exi button{flex:none}
+#tour .ok{color:#3ddc97;font-weight:700}
 .prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2)}
 .prow.cur{border-color:var(--ac)}
 .pinfo{display:grid;flex:1 1 160px}.pinfo b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pinfo small{color:var(--mut)}
@@ -294,6 +301,7 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
 </main>
 
 <div class="pop" id="menu" hidden>
+  <button id="mLearn" data-i="pLearn"></button>
   <button id="mProjects" data-i="pList"></button>
   <button id="mNew" data-i="pNew"></button>
   <button id="mDemo" data-i="pDemo"></button>
@@ -316,6 +324,16 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
     <div class="bar" style="margin:0"><button id="pjNew" class="prim" data-i="pNew"></button><button id="pjDemo" data-i="pDemo"></button><button id="pjImport" data-i="pImport"></button></div>
     <div class="plist" id="projList"></div>
     <div class="bar" style="margin:0"><button id="projClose" data-i="close" style="margin-inline-start:auto"></button></div>
+  </div>
+</div>
+<div class="modal" id="learnDlg" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="learnT" style="width:min(620px,100%)">
+    <h2 id="learnT" data-i="learnT"></h2>
+    <h3 class="lh" data-i="exTitle"></h3>
+    <div class="exl" id="exList"></div>
+    <h3 class="lh" data-i="lsTitle"></h3>
+    <div class="exl" id="lsList"></div>
+    <div class="bar" style="margin:0"><button id="learnClose" data-i="close" style="margin-inline-start:auto"></button></div>
   </div>
 </div>
 <div class="modal" id="prefsDlg" hidden>
@@ -362,6 +380,50 @@ rollCh:'Canal',rollClear:'Borrar notas',octUp:'Subir octava',octDn:'Bajar octava
 rollHint:'Dibujar: toca la cuadrícula para crear una nota o un acorde y arrastra para alargarlo; toca una nota para borrarla. Seleccionar: toca notas o arrastra un recuadro para elegir varias, muévelas juntas, cópialas, transpónlas o cambia su intensidad. Con una escala elegida, las filas fuera de la escala se oscurecen y las notas nuevas se ajustan a ella.',
 songHint:'Elige un patrón arriba y toca las celdas para colocarlo. Toca un número de compás para empezar desde ahí. Cambia el modo a Canción para escuchar el arreglo.',addAuto:'+ Automatización',autoTarget:'Parámetro',autoDel:'Borrar automatización',autoEmpty:'Toca para añadir puntos; arrástralos; toca un punto para borrarlo',au_vol:'Volumen',au_pan:'Paneo',au_rev:'Envío reverb',au_dly:'Envío delay',au_ffreq:'Filtro: frecuencia',scFrom:'Sidechain desde',scNone:'Ninguno',scAmt:'Bombeo',scRel:'Recuperación',limiter:'Limitador',ceil:'Techo (dB)',target:'Volumen al exportar',tg0:'Sin normalizar',tg9:'−9 LUFS (club, muy fuerte)',tg14:'−14 LUFS (Spotify, YouTube)',tg16:'−16 LUFS (Apple Music)',lufsHint:'Dale play para medir el volumen',lufsS:'Últimos 3 s',mastering:'Masterizando…',peak:'pico',psTitle:'Tono y tempo',psSemi:'Tono (semitonos)',psSpeed:'Velocidad',origBpm:'BPM original del audio',origBpmPh:'Escribe el BPM original',fitTempo:'Ajustar al tempo',psApply:'Aplicar tono y tempo',psHint:'Cambia el tono sin cambiar la velocidad, o la velocidad sin cambiar el tono. Si conoces el BPM del audio, escríbelo y toca Ajustar al tempo para que encaje con tu canción.',psWork:'Procesando tono y tempo…',psDone:'Tono y tempo aplicados',
 rDraw:'Dibujar',rSelect:'Seleccionar',chord:'Acorde',ch_one:'Nota sola',ch_tri:'Tríada',ch_min:'Menor',ch_sev:'Séptima',ch_sus4:'Sus4',ch_power:'Quinta (power)',ch_oct:'Octava',scaleR:'Escala',sc_none:'Sin escala',sc_dorian:'Dórica',sc_harmmin:'Menor armónica',sc_phryg:'Frigia',sc_blues:'Blues',vel:'Intensidad',rAll:'Todo',rCopy:'Copiar',rPaste:'Pegar',rDup:'Duplicar',rDel:'Borrar selección',rUp:'Subir un semitono',rDn:'Bajar un semitono',rOctU:'Subir una octava',rOctD:'Bajar una octava',prog:'Progresión',progIns:'Insertar acordes',pr_pop:'Pop (I–V–vi–IV)',pr_sad:'Emotiva (vi–IV–I–V)',pr_epic:'Épica (i–VI–III–VII)',pr_jazz:'Jazz (ii–V–I)',pr_andal:'Andaluza (i–VII–VI–V)',pr_canon:'Canon (8 acordes)',progDone:'Acordes insertados en este patrón (puedes deshacer)',progNeedSynth:'Elige un canal de sintetizador o sampler',rCopied:'Notas copiadas:',rNoNotes:'No hay notas',rNoClip:'Primero copia notas',rNoRoom:'Ya no cabe más en este patrón',rSelFirst:'Primero selecciona notas',filtType:'Tipo de filtro',ft_lowpass:'Pasa bajos',ft_highpass:'Pasa altos',ft_bandpass:'Pasa banda',subOsc:'Sub oscilador',noiseLvl:'Ruido',unison:'Voces extra',pDrop:'Caída de tono',lfoDest:'LFO',ld_off:'Apagado',ld_pitch:'Vibrato (tono)',ld_filter:'Filtro (wobble)',ld_amp:'Trémolo (volumen)',lfoRate:'Velocidad LFO',lfoAmt:'Cantidad LFO',p_supersaw:'Supersaw',p_reese:'Bajo Reese',p_bass808:'Bajo 808',p_acid:'Acid',p_wobble:'Wobble',p_brass:'Metales',p_strings:'Cuerdas',p_organ:'Órgano',p_chip:'Chiptune',d_crash:'Platillo',d_shaker:'Shaker',d_snap:'Chasquido',kit:'Kit',kit_classic:'Clásico',kit_808:'808',kit_trap:'Trap',kit_lofi:'Lo-fi',kit_acoustic:'Acústico',kit_electro:'Electro',kitAll:'Usar este kit en toda la batería',kitDone:'Kit aplicado a toda la batería',arpTitle:'Arpegiador',arpOn:'Activar',arpMode:'Modo',am_up:'Subiendo',am_down:'Bajando',am_updown:'Sube y baja',am_random:'Aleatorio',am_chord:'Acorde rítmico',arpRate:'Ritmo',arpOct:'Octavas',arpGate:'Duración',arpHint:'Dibuja acordes largos en el piano roll y el arpegiador los toca nota por nota al ritmo de la canción.',chopTitle:'Chop: trocear el sample',chopN:'Trozos',chopMode:'Cortar',chopHits:'En cada golpe',chopEven:'Partes iguales',chopBtn:'Trocear',chopPat:'Crear patrón con los trozos',chopOff:'Quitar trozos',chopHint:'Cada trozo queda en una tecla: el 1 en C4, el 2 en C#4, y así. Toca los pads para escucharlos y reordénalos en el piano roll.',chopDone:'Sample troceado en',chopPatDone:'Patrón creado con los trozos',
+pLearn:'Aprender y ejemplos',learnT:'Aprender y ejemplos',exTitle:'Canciones de ejemplo (se abren como proyecto nuevo)',lsTitle:'Tutorial práctico paso a paso',start:'Empezar',exPrefix:'Ejemplo',exLoaded:'Ejemplo cargado: pulsa reproducir. Tu proyecto anterior sigue en Mis proyectos.',exChords:'Acordes',exMelody:'Melodía',
+ex_house:'House (122 BPM)',exd_house:'Bombo a negras, bajo y pluck con delay. Intro, groove y drop.',
+ex_regg:'Reguetón (95 BPM)',exd_regg:'Ritmo dembow, 808 y acordes en La menor (Am–F–C–G), melodía en el coro. Usa 3 filas en la vista Canción.',
+ex_trap:'Trap (140 BPM)',exd_trap:'Kit trap con redobles de hi-hat, 808 grave, cuerdas y campana con delay en Do menor.',
+ex_lofi:'Lo-fi hip hop (82 BPM)',exd_lofi:'Boom bap con swing, acordes de jazz con chorus, filtro y saturación.',
+lsTour:'Recorrido rápido',lsTourD:'Un minuto: qué es cada parte de la pantalla.',lsDone:'¡Bien hecho!',lsTry:'Hazlo y la lección avanza sola.',lsSkip:'Saltar paso',
+ls_beat:'Tu primer beat',lsd_beat:'Bombo, caja y hi-hat en la caja de ritmos. Crea un proyecto nuevo.',
+ls_melody:'Melodía en el piano roll',lsd_melody:'Escala, notas y acordes automáticos.',
+ls_song:'Arma la canción',lsd_song:'Patrones en la línea de tiempo y modo Canción.',
+ls_voice:'Graba tu voz con efectos',lsd_voice:'Pista de audio, estilo de voz, autotune y grabación en loop.',
+ls_mix:'Mezcla y exporta',lsd_mix:'Volúmenes, limitador, LUFS y exportar a MP3/WAV.',
+lb1:'Esta es la **caja de ritmos**: cada fila es un sonido y cada cuadro es un paso (16 pasos = 1 compás). Pulsa Siguiente.',
+lb2:'Toca los cuadros **1, 5, 9 y 13** de la fila **Bombo** (uno en cada tiempo). En el celular desliza la fila para ver todos los cuadros.',
+lb3:'Ahora la **Caja**: cuadros **5 y 13**.',
+lb4:'Enciende al menos **4 cuadros** del **Hi-hat**, por ejemplo 3, 7, 11 y 15.',
+lb5:'Pulsa **Reproducir** (o la barra espaciadora) para escuchar tu beat.',
+lb6:'Cambia el **tempo (BPM)**: prueba 95 para reguetón o 140 para trap.',
+lb7:'Opcional: sube un poco el **Swing** para darle groove.',
+lb8:'¡Listo, ya tienes tu primer beat! Sigue con la lección **Melodía en el piano roll** desde el botón de ayuda (?).',
+lm1:'Toca el **nombre del Bajo** (o de otro sintetizador) para seleccionarlo.',
+lm2:'Abre el **Piano roll**.',
+lm3:'Elige una **escala**, por ejemplo La menor: las notas fuera de tono quedarán marcadas.',
+lm4:'Toca la cuadrícula para dibujar al menos **4 notas**. Arrastra el borde derecho de una nota para alargarla.',
+lm5:'Truco: elige una **progresión** y pulsa Insertar para poner acordes automáticos. Pulsa Siguiente cuando quieras.',
+lm6:'Pulsa **Reproducir** para escuchar tu melodía junto al beat.',
+lm7:'¡Muy bien! Sigue con **Arma la canción**.',
+ls1:'Pulsa **+** (patrón nuevo) para crear otra sección, por ejemplo un coro.',
+ls2:'Abre la vista **Canción**.',
+ls3:'Toca las casillas para colocar patrones en la línea de tiempo: llena al menos **4 compases**.',
+ls4:'Cambia el modo a **Canción** para que suene todo en orden.',
+ls5:'Pulsa **Reproducir**.',
+ls6:'¡Ya tienes una canción completa! Sigue con **Graba tu voz con efectos**.',
+lv1:'Pulsa **Añadir pista** para crear una pista de audio para tu voz.',
+lv2:'Elige un **estilo de voz**, por ejemplo "Voz limpia pro" o "Autotune marcado".',
+lv3:'Pulsa **Efectos** para ver la cadena de efectos de la pista.',
+lv4:'Aquí ajustas cada efecto: **Autotune** (elige la tonalidad de tu canción), **De-esser**, **Delay**, **Reverb**, **Puerta de ruido**... También puedes añadir más con Añadir efecto.',
+lv5:'**Grabación en loop**: elige 1 a 8 compases para repetir una parte y grabar varias tomas seguidas.',
+lv6:'Pulsa **Grabar aquí** y canta. Usa audífonos para que el micrófono no capte la música.',
+lv7:'¡Perfecto! Después elige la mejor toma con los botones de Toma. Última lección: **Mezcla y exporta**.',
+lx1:'En el **Mezclador** ajustas el volumen de cada canal. M silencia y S deja sonar uno solo.',
+lx2:'El **limitador** evita que el master sature; déjalo encendido.',
+lx3:'El medidor **LUFS** indica el volumen percibido. Elige un objetivo (por ejemplo, streaming) para nivelar el master.',
+lx4:'Abre el **menú del proyecto** para exportar a MP3 o WAV, separar pistas (stems) o guardar una copia.',
+lx5:'¡Terminaste el tutorial! Abre las canciones de ejemplo desde el botón de ayuda (?) para ver ideas.',
 loopRec:'Grabación en loop',loopOff:'Apagada',bar1:'compás',barsN:'compases',loopHint:'En loop se repiten los compases {a} a {b} (toca un número de compás arriba para mover el inicio) y cada vuelta queda como una toma.',loopHint1:'En loop se repite el compás {a} (toca un número de compás arriba para moverlo) y cada vuelta queda como una toma.',loopPass:'Vuelta',loopSaving:'Guardando las vueltas como tomas…',loopDone:'{n} tomas guardadas: elige la mejor con los botones de Toma',
 fx_veq:'Ecualizador de voz',fx_deess:'De-esser',fx_delay:'Delay (eco)',fx_reverb:'Reverb',fx_tune:'Autotune (en vivo)',fx_pitch:'Cambio de tono',fx_gate:'Puerta de ruido',fx_robot:'Robot',fxLc:'Corte de graves (Hz)',fxBody:'Cuerpo 200 Hz (dB)',fxMud:'Nasal 700 Hz (dB)',fxPres:'Presencia 3.5 kHz (dB)',fxAir:'Aire 11 kHz (dB)',fxFreq:'Frecuencia (Hz)',fxAmt:'Intensidad',fxTime:'Tiempo',fxPP:'Rebote izq./der.',fxDecay:'Duración (s)',fxPre:'Pre-delay (s)',fxSpeed:'Suavidad (0 = robótico)',fxSemi:'Semitonos',nn_0:'Do (C)',nn_1:'Do# (C#)',nn_2:'Re (D)',nn_3:'Re# (D#)',nn_4:'Mi (E)',nn_5:'Fa (F)',nn_6:'Fa# (F#)',nn_7:'Sol (G)',nn_8:'Sol# (G#)',nn_9:'La (A)',nn_10:'La# (A#)',nn_11:'Si (B)','dt_1/16':'1/16','dt_1/8':'1/8','dt_1/8d':'1/8 con puntillo','dt_1/4':'1/4','dt_1/4d':'1/4 con puntillo','dt_1/2':'1/2',vs_tpain:'Autotune marcado',vs_clean:'Voz limpia pro',vs_echo:'Eco de estadio',vs_chip:'Ardilla',vs_monster:'Monstruo',vs_robot:'Robot',vs_mega:'Megáfono',
 takes:'Tomas',takeN:'Toma',takeDel:'Borrar esta toma',takesHint:'Cada vez que grabas desde el mismo punto se guarda una toma nueva. Para juntar partes de varias tomas, divide el clip y elige una toma distinta en cada trozo.',takeAdded:'Toma nueva guardada:',countIn:'Cuenta atrás',ci0:'Sin cuenta atrás',ci1:'1 compás',ci2:'2 compases',vStyle:'Estilo de voz',vsPick:'Elegir estilo…',vs_pop:'Pop brillante',vs_radio:'Radio',vs_phone:'Teléfono',vs_wide:'Doble ancho (chorus)',vs_lofi:'Lo-fi',vs_hall:'Sala grande',vs_dry:'Sin efectos',styleDone:'Estilo aplicado: ',harmTitle:'Armonías y doblaje',harmBtn:'Crear pista',harmHint:'Crea una pista nueva a partir de esta voz, afinada a la tonalidad. El doblaje simula que grabaste la misma voz dos veces.',harmWork:'Creando armonía…',harmDone:'Pista de armonía creada',key:'Tonalidad',keyAuto:'Automática',scale:'Escala',sc_chromatic:'Cromática',sc_major:'Mayor',sc_minor:'Menor',sc_pentmin:'Pentatónica menor',sc_pentmaj:'Pentatónica mayor',tamt:'Afinación automática','h_third+':'Tercera arriba','h_third-':'Tercera abajo','h_fifth+':'Quinta arriba','h_oct+':'Octava arriba','h_oct-':'Octava abajo',h_double:'Doblaje',tspd:'Naturalidad',des:'De-esser (eses)',procHint:'Procesar voz parte siempre de la grabación original: quita ruido, aclara, afina y suaviza las eses. Pon un control en 0 para saltarte ese paso. Naturalidad en 0 da el efecto robótico.',keyFound:'Tonalidad detectada: ',
@@ -405,6 +467,50 @@ rollCh:'Channel',rollClear:'Clear notes',octUp:'Octave up',octDn:'Octave down',
 rollHint:'Draw: tap the grid to create a note or chord and drag to lengthen it; tap a note to delete it. Select: tap notes or drag a box to pick several, move them together, copy, transpose or change their velocity. With a scale chosen, rows outside it are darkened and new notes snap to it.',
 songHint:'Pick a pattern above and tap cells to place it. Tap a bar number to start from there. Switch the mode to Song to hear the arrangement.',addAuto:'+ Automation',autoTarget:'Parameter',autoDel:'Delete automation',autoEmpty:'Tap to add points; drag them; tap a point to delete it',au_vol:'Volume',au_pan:'Pan',au_rev:'Reverb send',au_dly:'Delay send',au_ffreq:'Filter: frequency',scFrom:'Sidechain from',scNone:'None',scAmt:'Pump',scRel:'Recovery',limiter:'Limiter',ceil:'Ceiling (dB)',target:'Export loudness',tg0:'No normalization',tg9:'−9 LUFS (club, very loud)',tg14:'−14 LUFS (Spotify, YouTube)',tg16:'−16 LUFS (Apple Music)',lufsHint:'Press play to measure loudness',lufsS:'Last 3 s',mastering:'Mastering…',peak:'peak',psTitle:'Pitch and tempo',psSemi:'Pitch (semitones)',psSpeed:'Speed',origBpm:'Audio’s original BPM',origBpmPh:'Type the original BPM',fitTempo:'Fit to tempo',psApply:'Apply pitch and tempo',psHint:'Change pitch without changing speed, or speed without changing pitch. If you know the audio’s BPM, type it and tap Fit to tempo so it matches your song.',psWork:'Processing pitch and tempo…',psDone:'Pitch and tempo applied',
 rDraw:'Draw',rSelect:'Select',chord:'Chord',ch_one:'Single note',ch_tri:'Triad',ch_min:'Minor',ch_sev:'Seventh',ch_sus4:'Sus4',ch_power:'Power chord',ch_oct:'Octave',scaleR:'Scale',sc_none:'No scale',sc_dorian:'Dorian',sc_harmmin:'Harmonic minor',sc_phryg:'Phrygian',sc_blues:'Blues',vel:'Velocity',rAll:'All',rCopy:'Copy',rPaste:'Paste',rDup:'Duplicate',rDel:'Delete selection',rUp:'Up a semitone',rDn:'Down a semitone',rOctU:'Up an octave',rOctD:'Down an octave',prog:'Progression',progIns:'Insert chords',pr_pop:'Pop (I–V–vi–IV)',pr_sad:'Emotional (vi–IV–I–V)',pr_epic:'Epic (i–VI–III–VII)',pr_jazz:'Jazz (ii–V–I)',pr_andal:'Andalusian (i–VII–VI–V)',pr_canon:'Canon (8 chords)',progDone:'Chords inserted in this pattern (you can undo)',progNeedSynth:'Pick a synth or sampler channel',rCopied:'Notes copied:',rNoNotes:'No notes',rNoClip:'Copy some notes first',rNoRoom:'No more room in this pattern',rSelFirst:'Select notes first',filtType:'Filter type',ft_lowpass:'Low-pass',ft_highpass:'High-pass',ft_bandpass:'Band-pass',subOsc:'Sub oscillator',noiseLvl:'Noise',unison:'Extra voices',pDrop:'Pitch drop',lfoDest:'LFO',ld_off:'Off',ld_pitch:'Vibrato (pitch)',ld_filter:'Filter (wobble)',ld_amp:'Tremolo (volume)',lfoRate:'LFO rate',lfoAmt:'LFO amount',p_supersaw:'Supersaw',p_reese:'Reese bass',p_bass808:'808 bass',p_acid:'Acid',p_wobble:'Wobble',p_brass:'Brass',p_strings:'Strings',p_organ:'Organ',p_chip:'Chiptune',d_crash:'Crash',d_shaker:'Shaker',d_snap:'Snap',kit:'Kit',kit_classic:'Classic',kit_808:'808',kit_trap:'Trap',kit_lofi:'Lo-fi',kit_acoustic:'Acoustic',kit_electro:'Electro',kitAll:'Use this kit on all drums',kitDone:'Kit applied to all drums',arpTitle:'Arpeggiator',arpOn:'Enable',arpMode:'Mode',am_up:'Up',am_down:'Down',am_updown:'Up and down',am_random:'Random',am_chord:'Rhythmic chord',arpRate:'Rate',arpOct:'Octaves',arpGate:'Length',arpHint:'Draw long chords in the piano roll and the arpeggiator plays them note by note in time with the song.',chopTitle:'Chop: slice the sample',chopN:'Slices',chopMode:'Cut',chopHits:'At each hit',chopEven:'Equal parts',chopBtn:'Slice',chopPat:'Make a pattern from the slices',chopOff:'Remove slices',chopHint:'Each slice sits on a key: slice 1 on C4, slice 2 on C#4, and so on. Tap the pads to hear them and rearrange them in the piano roll.',chopDone:'Sample sliced into',chopPatDone:'Pattern made from the slices',
+pLearn:'Learn & examples',learnT:'Learn & examples',exTitle:'Example songs (open as a new project)',lsTitle:'Hands-on tutorial, step by step',start:'Start',exPrefix:'Example',exLoaded:'Example loaded: press play. Your previous project is still in My projects.',exChords:'Chords',exMelody:'Melody',
+ex_house:'House (122 BPM)',exd_house:'Four-on-the-floor kick, bass and pluck with delay. Intro, groove and drop.',
+ex_regg:'Reggaeton (95 BPM)',exd_regg:'Dembow rhythm, 808 and chords in A minor (Am–F–C–G), melody in the chorus. Uses 3 rows in Song view.',
+ex_trap:'Trap (140 BPM)',exd_trap:'Trap kit with hi-hat rolls, deep 808, strings and a bell with delay in C minor.',
+ex_lofi:'Lo-fi hip hop (82 BPM)',exd_lofi:'Swung boom bap, jazz chords with chorus, filter and saturation.',
+lsTour:'Quick tour',lsTourD:'One minute: what each part of the screen is.',lsDone:'Well done!',lsTry:'Do it and the lesson moves on by itself.',lsSkip:'Skip step',
+ls_beat:'Your first beat',lsd_beat:'Kick, snare and hi-hat in the step sequencer. Creates a new project.',
+ls_melody:'Melody in the piano roll',lsd_melody:'Scale, notes and automatic chords.',
+ls_song:'Build the song',lsd_song:'Patterns on the timeline and Song mode.',
+ls_voice:'Record your voice with effects',lsd_voice:'Audio track, vocal style, autotune and loop recording.',
+ls_mix:'Mix and export',lsd_mix:'Levels, limiter, LUFS and export to MP3/WAV.',
+lb1:'This is the **step sequencer**: each row is a sound and each square is a step (16 steps = 1 bar). Press Next.',
+lb2:'Tap squares **1, 5, 9 and 13** on the **Kick** row (one on each beat). On a phone, swipe the row to see every square.',
+lb3:'Now the **Snare**: squares **5 and 13**.',
+lb4:'Turn on at least **4 squares** on the **Hi-hat**, for example 3, 7, 11 and 15.',
+lb5:'Press **Play** (or the space bar) to hear your beat.',
+lb6:'Change the **tempo (BPM)**: try 95 for reggaeton or 140 for trap.',
+lb7:'Optional: raise the **Swing** a little for groove.',
+lb8:'Done, that is your first beat! Continue with **Melody in the piano roll** from the help (?) button.',
+lm1:'Tap the **Bass name** (or another synth) to select it.',
+lm2:'Open the **Piano roll**.',
+lm3:'Pick a **scale**, for example A minor: out-of-key notes will be marked.',
+lm4:'Tap the grid to draw at least **4 notes**. Drag a note\'s right edge to make it longer.',
+lm5:'Tip: pick a **progression** and press Insert for automatic chords. Press Next when ready.',
+lm6:'Press **Play** to hear your melody with the beat.',
+lm7:'Great! Continue with **Build the song**.',
+ls1:'Press **+** (new pattern) to make another section, for example a chorus.',
+ls2:'Open the **Song** view.',
+ls3:'Tap cells to place patterns on the timeline: fill at least **4 bars**.',
+ls4:'Switch the mode to **Song** so everything plays in order.',
+ls5:'Press **Play**.',
+ls6:'You have a full song! Continue with **Record your voice with effects**.',
+lv1:'Press **Add track** to create an audio track for your voice.',
+lv2:'Pick a **vocal style**, for example "Clean pro vocal" or "Hard autotune".',
+lv3:'Press **Effects** to see the track\'s effect chain.',
+lv4:'Adjust each effect here: **Autotune** (pick your song\'s key), **De-esser**, **Delay**, **Reverb**, **Noise gate**... Add more with Add effect.',
+lv5:'**Loop recording**: pick 1 to 8 bars to repeat a section and record several takes in a row.',
+lv6:'Press **Record here** and sing. Use headphones so the mic does not pick up the music.',
+lv7:'Perfect! Then pick the best take with the Take buttons. Last lesson: **Mix and export**.',
+lx1:'In the **Mixer** you set each channel\'s level. M mutes and S plays one alone.',
+lx2:'The **limiter** keeps the master from clipping; leave it on.',
+lx3:'The **LUFS** meter shows perceived loudness. Pick a target (for example streaming) to level the master.',
+lx4:'Open the **project menu** to export MP3 or WAV, split stems or save a copy.',
+lx5:'You finished the tutorial! Open the example songs from the help (?) button for ideas.',
 loopRec:'Loop recording',loopOff:'Off',bar1:'bar',barsN:'bars',loopHint:'In loop mode bars {a} to {b} repeat (tap a bar number above to move the start) and each pass is kept as a take.',loopHint1:'In loop mode bar {a} repeats (tap a bar number above to move it) and each pass is kept as a take.',loopPass:'Pass',loopSaving:'Saving the passes as takes…',loopDone:'{n} takes saved: pick the best one with the Take buttons',
 fx_veq:'Vocal EQ',fx_deess:'De-esser',fx_delay:'Delay (echo)',fx_reverb:'Reverb',fx_tune:'Autotune (live)',fx_pitch:'Pitch shift',fx_gate:'Noise gate',fx_robot:'Robot',fxLc:'Low cut (Hz)',fxBody:'Body 200 Hz (dB)',fxMud:'Nasal 700 Hz (dB)',fxPres:'Presence 3.5 kHz (dB)',fxAir:'Air 11 kHz (dB)',fxFreq:'Frequency (Hz)',fxAmt:'Amount',fxTime:'Time',fxPP:'Ping-pong L/R',fxDecay:'Length (s)',fxPre:'Pre-delay (s)',fxSpeed:'Smoothness (0 = robotic)',fxSemi:'Semitones',nn_0:'C',nn_1:'C#',nn_2:'D',nn_3:'D#',nn_4:'E',nn_5:'F',nn_6:'F#',nn_7:'G',nn_8:'G#',nn_9:'A',nn_10:'A#',nn_11:'B','dt_1/16':'1/16','dt_1/8':'1/8','dt_1/8d':'Dotted 1/8','dt_1/4':'1/4','dt_1/4d':'Dotted 1/4','dt_1/2':'1/2',vs_tpain:'Hard autotune',vs_clean:'Clean pro vocal',vs_echo:'Stadium echo',vs_chip:'Chipmunk',vs_monster:'Monster',vs_robot:'Robot',vs_mega:'Megaphone',
 takes:'Takes',takeN:'Take',takeDel:'Delete this take',takesHint:'Each time you record from the same point, a new take is kept. To combine parts of several takes, split the clip and pick a different take in each piece.',takeAdded:'New take saved:',countIn:'Count-in',ci0:'No count-in',ci1:'1 bar',ci2:'2 bars',vStyle:'Vocal style',vsPick:'Choose a style…',vs_pop:'Bright pop',vs_radio:'Radio',vs_phone:'Phone',vs_wide:'Wide double (chorus)',vs_lofi:'Lo-fi',vs_hall:'Big hall',vs_dry:'No effects',styleDone:'Style applied: ',harmTitle:'Harmonies and doubling',harmBtn:'Create track',harmHint:'Creates a new track from this vocal, tuned to the key. Doubling simulates recording the same vocal twice.',harmWork:'Creating harmony…',harmDone:'Harmony track created',
@@ -499,6 +605,57 @@ function demo(){
  const s=blank(false);
  return Object.assign(s,{bpm:122,channels:ch,patterns:[intro,groove,drop],cur:groove.id,sel:K,song:[[intro.id,intro.id,intro.id,intro.id,groove.id,groove.id,groove.id,groove.id,drop.id,drop.id,drop.id,drop.id,drop.id,drop.id,drop.id,drop.id],[],[],[]]});
 }
+
+const rep16=(on,acc=[],len=16)=>{const a=Array(len).fill(0);for(let k=0;k<len;k+=16){on.forEach(i=>a[k+i]=1);acc.forEach(i=>a[k+i]=2)}return a};
+const nts=(a,v=.85)=>a.map(([s,l,n,vv])=>({s,l,n,v:vv??v}));
+const chordsAt=(list,rhythm,len=2)=>{const o=[];list.forEach((c,bar)=>rhythm.forEach(st=>c.forEach(n=>o.push([bar*16+st,len,n]))));return o};
+const longPat=(name,len)=>Object.assign(mkPat(name),{len});
+const place=(row,id,bars)=>bars.forEach(b=>row[b]=id);
+function exReggaeton(){
+ const ch=[drumCh('kick',COLORS[0],{kit:'808'}),drumCh('snare',COLORS[1],{kit:'808',rev:.12}),drumCh('hat',COLORS[2],{kit:'808',vol:.45}),drumCh('rim',COLORS[7],{vol:.4}),
+  synthCh('808','bass808',COLORS[3],{vol:.8,rev:0}),synthCh(t('p_pluck'),'pluck',COLORS[4],{vol:.5,rev:.18,fx:[fxu('delay',{sync:'1/8d',fb:.3,mix:.22})]}),synthCh('Lead','chip',COLORS[5],{vol:.35,rev:.25,fx:[fxu('reverb',{decay:1.8,mix:.2})]})];
+ const [K,SN,H,R,B,P,L]=ch.map(c=>c.id);
+ const intro=mkPat('Intro'),dem=mkPat('Dembow'),har=longPat(t('exChords'),64),mel=longPat(t('exMelody'),64);
+ intro.steps[H]=rep16([0,4,8,12]);intro.steps[R]=rep16([3,6,11,14]);
+ dem.steps[K]=rep16([0,4,8,12]);dem.steps[SN]=rep16([3,6,11,14],[6,14]);dem.steps[H]=rep16([0,2,4,6,8,10,12,14]);dem.steps[R]=rep16([7,15]);
+ const prog=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]];
+ har.notes[P]=nts(chordsAt(prog,[0,3,6,8,11,14]),.7);
+ har.notes[B]=nts([45,41,48,43].flatMap((n,b)=>[[b*16,3,n],[b*16+6,2,n],[b*16+8,3,n],[b*16+14,2,n+12]]));
+ mel.notes[L]=nts([[0,2,76],[3,1,74],[4,2,72],[6,2,74],[8,4,76],[16,2,77],[19,1,76],[20,2,74],[22,2,72],[24,4,72],[32,2,72],[35,1,71],[36,2,72],[38,2,74],[40,4,76],[48,2,74],[51,1,72],[52,2,71],[54,2,72],[56,6,74]],.75);
+ const s=blank(false),song=[[],[],[],[]];
+ place(song[0],intro.id,[0,1,2,3]);place(song[0],dem.id,[4,5,6,7,8,9,10,11,12,13,14,15]);place(song[1],har.id,[0,4,8,12]);place(song[2],mel.id,[8,12]);
+ return Object.assign(s,{bpm:95,channels:ch,patterns:[intro,dem,har,mel],cur:dem.id,sel:K,song,mode:'song',scale:{root:9,type:'minor'}});
+}
+function exTrap(){
+ const ch=[drumCh('kick',COLORS[0],{kit:'trap'}),drumCh('clap',COLORS[1],{kit:'trap',rev:.15}),drumCh('hat',COLORS[2],{kit:'trap',vol:.45}),drumCh('ohat',COLORS[7],{kit:'trap',vol:.35}),
+  synthCh('808','bass808',COLORS[3],{vol:.85,rev:0,fx:[fxu('sat',{drive:3,mix:.35})]}),synthCh(t('p_pad'),'strings',COLORS[5],{vol:.35,rev:.4}),synthCh('Bell','keys',COLORS[4],{vol:.45,rev:.3,fx:[fxu('delay',{sync:'1/4d',fb:.4,mix:.28})]})];
+ const [K,C,H,O,B,P,BL]=ch.map(c=>c.id);
+ const beat=longPat('Trap',32),amb=longPat(t('exChords'),64);
+ beat.steps[K]=(()=>{const a=Array(32).fill(0);[0,7,10,16,22,26].forEach(i=>a[i]=1);return a})();
+ beat.steps[C]=(()=>{const a=Array(32).fill(0);[8,24].forEach(i=>a[i]=2);return a})();
+ beat.steps[H]=(()=>{const a=Array(32).fill(0);for(let i=0;i<32;i+=2)a[i]=i%8===0?2:1;[13,15,27,28,29,30,31].forEach(i=>a[i]=1);return a})();
+ beat.steps[O]=(()=>{const a=Array(32).fill(0);a[14]=1;return a})();
+ beat.notes[B]=nts([[0,6,48],[7,3,48],[10,5,51],[16,6,44],[22,3,44],[26,6,46]]);
+ amb.notes[P]=nts(chordsAt([[60,63,67],[56,60,63],[53,56,60],[55,59,62]],[0],16),.55);
+ amb.notes[BL]=nts([0,1,2,3].flatMap(b=>{const r=[72,68,65,67][b];return[[b*16,2,r+12],[b*16+3,2,r+7],[b*16+6,2,r+3],[b*16+10,2,r+7]]}),.6);
+ const s=blank(false),song=[[],[],[],[]];
+ place(song[0],beat.id,[4,6,8,10,12,14]);place(song[1],amb.id,[0,4,8,12]);
+ return Object.assign(s,{bpm:140,channels:ch,patterns:[beat,amb],cur:beat.id,sel:K,song,mode:'song',scale:{root:0,type:'minor'}});
+}
+function exLofi(){
+ const ch=[drumCh('kick',COLORS[0],{kit:'lofi'}),drumCh('snare',COLORS[1],{kit:'lofi',rev:.15}),drumCh('hat',COLORS[2],{kit:'lofi',vol:.4}),drumCh('shaker',COLORS[7],{vol:.25}),
+  synthCh(t('p_bass'),'sub',COLORS[3],{vol:.7,rev:0}),synthCh(t('p_keys'),'keys',COLORS[4],{vol:.55,rev:.3,fx:[fxu('chorus',{rate:.4,depth:.4,mix:.35}),fxu('filter',{ft:'lowpass',freq:2600,q:.7}),fxu('sat',{drive:3,mix:.4})]})];
+ const [K,SN,H,SH,B,KY]=ch.map(c=>c.id);
+ const bb=mkPat('Boom bap'),jz=longPat(t('exChords'),64);
+ bb.steps[K]=rep16([0,7,10]);bb.steps[SN]=rep16([4,12]);bb.steps[H]=rep16([0,2,4,6,8,10,12,14],[0,8]);bb.steps[SH]=rep16([2,6,10,14]);
+ jz.notes[KY]=nts(chordsAt([[62,65,69,72],[59,65,67,71],[60,64,67,71],[61,64,67,70]],[0],14),.6);
+ jz.notes[KY].push(...nts([[10,2,76],[26,2,74],[42,2,76],[50,2,79],[58,2,76]],.5));
+ jz.notes[B]=nts([50,43,48,45].flatMap((n,b)=>[[b*16,6,n],[b*16+10,4,n]]));
+ const s=blank(false),song=[[],[],[],[]];
+ place(song[0],bb.id,[2,3,4,5,6,7,8,9,10,11,12,13,14,15]);place(song[1],jz.id,[0,4,8,12]);
+ return Object.assign(s,{bpm:82,swing:30,channels:ch,patterns:[bb,jz],cur:bb.id,sel:KY,song,mode:'song',scale:{root:2,type:'dorian'}});
+}
+const EXAMPLES=[['house',()=>Object.assign(demo(),{mode:'song'})],['regg',exReggaeton],['trap',exTrap],['lofi',exLofi]];
 function valid(o){
  if(!o||!Array.isArray(o.channels)||!Array.isArray(o.patterns)||!o.patterns.length)return null;
  const b=blank(false);const s=Object.assign(b,o,{master:Object.assign(b.master,o.master||{})});
@@ -1052,7 +1209,7 @@ addEventListener('keydown',e=>{
  const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)&&!/^(range|checkbox)$/.test(tg.type);
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){if(typing)return;e.preventDefault();e.shiftKey?redo():undo();return}
  if(!typing&&rollKey(e))return;
- if(e.key==='Escape'){closeMenu();$('prefsDlg').hidden=true;closeProjects();if(ti>=0)tour(-1);return}
+ if(e.key==='Escape'){closeMenu();$('prefsDlg').hidden=true;$('learnDlg').hidden=true;closeProjects();if(LSN)lesson(LSN.name,-1);else if(ti>=0)tour(-1);return}
  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
  if(e.repeat)return;const k=e.key.toLowerCase();
@@ -2091,8 +2248,8 @@ $('kbOct').oninput=e=>{prefs.oct=+e.target.value;$('kbOctO').textContent=prefs.o
 $('metroVol').oninput=e=>{prefs.metroVol=+e.target.value;$('metroVolO').textContent=Math.round(prefs.metroVol*100)+'%';savePrefs()};
 $('showTour').onchange=e=>{prefs.always=e.target.checked;savePrefs()};
 $('midiBtn').onclick=initMidi;
-$('tourBtn').onclick=()=>{$('prefsDlg').hidden=true;tour(0)};
-$('help').onclick=()=>tour(0);
+$('tourBtn').onclick=()=>{$('prefsDlg').hidden=true;openLearn()};
+$('help').onclick=()=>openLearn();
 
 /* ---------- Tutorial ---------- */
 const TOUR=[['brand','tour1'],['transport','tour2'],['rackCard','tour3'],['inst','tour4'],['tab-roll','tour5'],['modes','tour6'],['tab-mix','tour7'],['proj','tour8'],['prefs','tour9']];
@@ -2100,7 +2257,7 @@ let ti=-1;
 function tour(i){
  document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));
  if(i<0||i>=TOUR.length){$('tour').hidden=true;ti=-1;LS.set('onda.toured',true);return}
- ti=i;const[id,k]=TOUR[i];if(id==='rackCard'||id==='inst')showView('rack');
+ LSN=null;clearInterval(lsT);ti=i;const[id,k]=TOUR[i];if(id==='rackCard'||id==='inst')showView('rack');
  const el=$(id);el.classList.add('hl');el.scrollIntoView({block:'nearest'});
  $('tourT').textContent=t(k+'t');$('tourB').textContent=t(k+'b');
  $('tourN').textContent=t('stepOf').replace('{a}',i+1).replace('{b}',TOUR.length);
@@ -2108,7 +2265,84 @@ function tour(i){
  const r=el.getBoundingClientRect();$('tour').classList.toggle('top',r.top>innerHeight*.5);
  $('tour').hidden=false;
 }
-$('tourNext').onclick=()=>tour(ti+1);$('tourPrev').onclick=()=>tour(ti-1);$('tourSkip').onclick=()=>tour(-1);
+$('tourNext').onclick=()=>LSN?lesson(LSN.name,LSN.i+1):tour(ti+1);$('tourPrev').onclick=()=>LSN?lesson(LSN.name,LSN.i-1):tour(ti-1);$('tourSkip').onclick=()=>LSN?lesson(LSN.name,-1):tour(-1);
+
+/* ---------- Tutorial práctico (lecciones) ---------- */
+const rowEl=id=>document.querySelector(`#rack .row[data-ch="${id}"]`);
+const chOf=(type,drum,preset)=>S.channels.find(c=>c.type===type&&(!drum||c.drum===drum)&&(!preset||c.preset===preset));
+const stepsOn=(c,list)=>{const a=c&&curPat().steps[c.id];return!!a&&list.every(i=>a[i])};
+const stepCount=c=>{const a=c&&curPat().steps[c.id];return a?a.filter(Boolean).length:0};
+const songCells=()=>S.song.reduce((n,r)=>n+r.filter(Boolean).length,0);
+const lastTr=()=>S.tracks[S.tracks.length-1];
+const LESSONS={
+ beat:{start(){newProject(blank(true),t('ls_beat'));S.mode='pattern';renderTop();showView('rack')},steps:[
+  {el:()=>$('rackCard'),k:'lb1'},
+  {el:()=>rowEl(chOf('drum','kick')?.id),k:'lb2',ok:()=>stepsOn(chOf('drum','kick'),[0,4,8,12])},
+  {el:()=>rowEl(chOf('drum','snare')?.id),k:'lb3',ok:()=>stepsOn(chOf('drum','snare'),[4,12])},
+  {el:()=>rowEl(chOf('drum','hat')?.id),k:'lb4',ok:()=>stepCount(chOf('drum','hat'))>=4},
+  {el:()=>$('play'),k:'lb5',ok:()=>SEQ.playing},
+  {el:()=>$('bpm'),k:'lb6',ok:()=>S.bpm!==120},
+  {el:()=>$('swing'),k:'lb7'},
+  {el:()=>$('brand'),k:'lb8'}]},
+ melody:{start(){if(!chOf('synth'))newProject(blank(true),t('ls_melody'));S.mode='pattern';renderTop();showView('rack')},steps:[
+  {el:()=>rowEl(chOf('synth')?.id),k:'lm1',ok:()=>S.channels.find(c=>c.id===S.sel)?.type==='synth'},
+  {el:()=>$('tab-roll'),k:'lm2',ok:()=>view==='roll'},
+  {el:()=>$('scType'),k:'lm3',ok:()=>S.scale.type!=='none',view:'roll'},
+  {el:()=>$('roll'),k:'lm4',ok:()=>(curPat().notes[S.sel]||[]).length>=4,view:'roll'},
+  {el:()=>$('progSel')||$('roll'),k:'lm5',view:'roll'},
+  {el:()=>$('play'),k:'lm6',ok:()=>SEQ.playing},
+  {el:()=>$('brand'),k:'lm7'}]},
+ song:{start(){if(!S.channels.length)newProject(blank(true),t('ls_song'));showView('rack')},steps:[
+  {el:()=>$('patNew'),k:'ls1',ok:function(){return S.patterns.length>this.n},init(){this.n=S.patterns.length}},
+  {el:()=>$('tab-song'),k:'ls2',ok:()=>view==='song'},
+  {el:()=>$('song'),k:'ls3',ok:()=>songCells()>=4,view:'song'},
+  {el:()=>$('modes'),k:'ls4',ok:()=>S.mode==='song'},
+  {el:()=>$('play'),k:'ls5',ok:()=>SEQ.playing},
+  {el:()=>$('brand'),k:'ls6'}]},
+ voice:{start(){showView('song')},steps:[
+  {el:()=>$('addTrack'),k:'lv1',ok:function(){return S.tracks.length>this.n},init(){this.n=S.tracks.length},view:'song'},
+  {el:()=>$('trStyle')||$('clipPanel'),k:'lv2',ok:()=>!!lastTr()&&lastTr().fx.length>0,view:'song'},
+  {el:()=>$('trFx')||$('clipPanel'),k:'lv3',ok:()=>!$('fxp').hidden,view:'song'},
+  {el:()=>$('fxp').hidden?$('clipPanel'):$('fxp'),k:'lv4',view:'song'},
+  {el:()=>$('trLoop')||$('clipPanel'),k:'lv5',view:'song'},
+  {el:()=>$('trRec')||$('clipPanel'),k:'lv6',view:'song'},
+  {el:()=>$('brand'),k:'lv7'}]},
+ mix:{start(){showView('mix')},steps:[
+  {el:()=>$('mix'),k:'lx1',view:'mix'},
+  {el:()=>$('limChk')?.closest('label')||$('mix'),k:'lx2',view:'mix'},
+  {el:()=>$('lufs')||$('mix'),k:'lx3',view:'mix'},
+  {el:()=>$('proj'),k:'lx4'},
+  {el:()=>$('brand'),k:'lx5'}]}
+};
+let LSN=null,lsT=0;
+function lesson(name,i){
+ document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));clearInterval(lsT);
+ const L=LESSONS[name];if(!L||i<0||i>=L.steps.length){LSN=null;$('tour').hidden=true;return}
+ if(i===0&&(!LSN||LSN.name!==name)){ti=-1;L.start()}
+ LSN={name,i,done:false};const st=L.steps[i];if(st.view&&view!==st.view)showView(st.view);if(st.init)st.init();
+ $('tourT').textContent=t('ls_'+name)+' · '+(i+1)+'/'+L.steps.length;
+ const draw=()=>{const ok=st.ok&&LSN.done;$('tourB').innerHTML=esc(t(st.k)).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')+(st.ok?`<br><span class="${ok?'ok':'hint'}">${ok?'✓ '+t('lsDone'):t('lsTry')}</span>`:'')};
+ draw();$('tourN').textContent=t('stepOf').replace('{a}',i+1).replace('{b}',L.steps.length);
+ $('tourPrev').disabled=i===0;$('tourNext').textContent=i===L.steps.length-1?t('done'):st.ok?t('lsSkip'):t('next');
+ const mark=()=>{const el=st.el();if(el&&!el.classList.contains('hl')){document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));el.classList.add('hl');el.scrollIntoView({block:'nearest'});
+  const r=el.getBoundingClientRect();$('tour').classList.toggle('top',r.top+r.height/2>innerHeight*.5)}};
+ mark();$('tour').hidden=false;
+ lsT=setInterval(()=>{if(!LSN)return clearInterval(lsT);mark();
+  if(st.ok&&!LSN.done){let ok=false;try{ok=st.ok()}catch(e){}if(ok){LSN.done=true;draw();$('tourNext').textContent=i===L.steps.length-1?t('done'):t('next');clearInterval(lsT);
+   const keep=LSN;setTimeout(()=>{if(LSN===keep)lesson(name,i+1)},1300)}}},400);
+}
+const LSNAMES=['beat','melody','song','voice','mix'];
+function openLearn(){
+ $('exList').innerHTML=EXAMPLES.map(([k])=>`<div class="exi"><div><b>${t('ex_'+k)}</b><small>${t('exd_'+k)}</small></div><button class="prim" data-ex="${k}">${t('open')}</button></div>`).join('');
+ $('lsList').innerHTML=`<div class="exi"><div><b>${t('lsTour')}</b><small>${t('lsTourD')}</small></div><button data-ls="tour">${t('start')}</button></div>`+
+  LSNAMES.map((k,i)=>`<div class="exi"><div><b>${i+1}. ${t('ls_'+k)}</b><small>${t('lsd_'+k)}</small></div><button data-ls="${k}">${t('start')}</button></div>`).join('');
+ closeMenu();$('learnDlg').hidden=false;
+}
+$('learnDlg').onclick=e=>{const b=e.target.closest('button');if(e.target===$('learnDlg')||b&&b.id==='learnClose'){$('learnDlg').hidden=true;return}if(!b)return;
+ if(b.dataset.ex){const x=EXAMPLES.find(q=>q[0]===b.dataset.ex);if(!x)return;$('learnDlg').hidden=true;if(SEQ.playing)stop();newProject(x[1](),t('exPrefix')+' · '+t('ex_'+x[0]));showView('song');toast(t('exLoaded'))}
+ else if(b.dataset.ls){$('learnDlg').hidden=true;if(b.dataset.ls==='tour')tour(0);else{LSN=null;lesson(b.dataset.ls,0)}}};
+$('mLearn').onclick=openLearn;
+
 
 /* ---------- Avisos ---------- */
 let toastT=0;
