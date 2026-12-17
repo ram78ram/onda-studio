@@ -2303,7 +2303,7 @@ const LESSONS={
   {el:()=>$('addTrack'),k:'lv1',ok:function(){return S.tracks.length>this.n},init(){this.n=S.tracks.length},view:'song'},
   {el:()=>$('trStyle')||$('clipPanel'),k:'lv2',ok:()=>!!lastTr()&&lastTr().fx.length>0,view:'song'},
   {el:()=>$('trFx')||$('clipPanel'),k:'lv3',ok:()=>!$('fxp').hidden,view:'song'},
-  {el:()=>$('fxp').hidden?$('clipPanel'):$('fxp'),k:'lv4',view:'song'},
+  {el:()=>$('fxp').hidden?$('tab-mix'):$('fxp'),k:'lv4',view:'mix'},
   {el:()=>$('trLoop')||$('clipPanel'),k:'lv5',view:'song'},
   {el:()=>$('trRec')||$('clipPanel'),k:'lv6',view:'song'},
   {el:()=>$('brand'),k:'lv7'}]},
