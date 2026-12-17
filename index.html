@@ -178,6 +178,16 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
 .prim{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 #toast{position:fixed;z-index:80;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:500;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0008}
 @media(max-width:700px){.sw input{width:70px}.brand b{font-size:17px}#rack .row{grid-template-columns:30px 96px minmax(0,1fr)}}
+@media(orientation:landscape) and (max-height:540px){
+ header{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px;gap:4px 8px}
+ .brand{font-size:15px}.logo{width:28px;height:18px}
+ .tr{order:2;flex:1 1 auto}.tl{order:3}
+ #vizw{height:40px}
+ nav button{min-height:38px}
+ #roll{height:max(220px,calc(100vh - 70px))}
+ .alane{min-height:56px}
+ .pads button{min-height:44px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -285,10 +295,14 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
   <button id="mDemo" data-i="pDemo"></button>
   <button id="mMp3" data-i="pMp3"></button>
   <button id="mWav" data-i="pWav"></button>
+  <button id="mStems" data-i="pStems"></button>
+  <button id="mMidi" data-i="pMidi"></button>
   <button id="mJson" data-i="pJson"></button>
+  <button id="mDrive" data-i="pDrive"></button>
   <button id="mCopy" data-i="pCopy"></button>
   <button id="mImport" data-i="pImport"></button>
-  <input id="importFile" type="file" accept=".json,application/json" hidden>
+  <button id="mFull" data-i="pFull"></button>
+  <input id="importFile" type="file" accept=".json,application/json,.mid,.midi,audio/midi,audio/x-midi,.flp" hidden>
   <p data-i="pAuto"></p>
 </div>
 
@@ -354,7 +368,7 @@ ft_lowpass:'Pasa bajos',ft_highpass:'Pasa altos',ft_bandpass:'Pasa banda',on:'Ac
 liveHint:'Toca un patrón para lanzarlo o pararlo. Puedes tener varios sonando a la vez; los cambios entran al empezar el siguiente compás.',stopAll:'Parar todo',liveOn:'Sonando',liveQ:'En cola…',liveOff:'Toca para lanzar',
 vol:'Volumen',pan:'Panorama',revSend:'Reverb',dlySend:'Delay',mute:'Silenciar',solo:'Solo',master:'Master',eqLo:'Graves (dB)',eqMid:'Medios (dB)',eqHi:'Agudos (dB)',comp:'Compresor',revRet:'Retorno reverb',dlyTime:'Tiempo de delay',dlyFb:'Repeticiones',on:'Activado',off:'Apagado',
 dt25:'1/16',dt50:'1/8',dt75:'1/8 con puntillo',dt100:'1/4',
-pNew:'Proyecto nuevo',pDemo:'Cargar demo',pMp3:'Exportar a MP3',pJson:'Descargar proyecto con samples (.json)',pCopy:'Copiar proyecto (sin samples)',pImport:'Importar proyecto (.json)',pAuto:'El proyecto y sus samples se guardan solos en este navegador.',
+pNew:'Proyecto nuevo',pDemo:'Cargar demo',pMp3:'Exportar a MP3',pJson:'Descargar proyecto con samples (.json)',pCopy:'Copiar proyecto (sin samples)',pImport:'Importar proyecto, MIDI o FL Studio (.flp)',pStems:'Exportar pistas separadas (ZIP)',pMidi:'Exportar MIDI (.mid)',pDrive:'Guardar copia en la nube (Google Drive…)',pFull:'Pantalla completa (horizontal)',stemsNone:'No hay pistas con sonido para exportar',stemsWork:'Exportando pista',stemsDone:'Pistas exportadas:',midiDone:'MIDI exportado',midiEmpty:'No hay notas para exportar',impDone:'Importado:',impCh:'canales',impPat:'patrones',impEmpty:'El archivo no tiene notas que se puedan importar',impFlpNote:'De FL Studio solo se importan tempo, canales y notas; no los sonidos, samples, mezcla ni playlist',preparing:'Preparando copia…',driveApp:'En la lista para compartir elige Google Drive. Para recuperarla: Proyecto › Importar y elige el archivo desde Drive.',driveWeb:'Copia descargada. Súbela a drive.google.com; para recuperarla usa Importar.',driveOk:'Copia enviada',rotateHint:'Gira el teléfono: la app se acomoda en horizontal (activa la rotación automática).',channel:'Canal',pAuto:'El proyecto y sus samples se guardan solos en este navegador.',
 sampleSaved:'Sample cargado y guardado',sampleNoStore:'Sample cargado, pero este navegador no permite guardarlo',sampleMissing:'Sample no encontrado: vuelve a cargarlo.',loading:'Cargando sample…',dropHint:'Arrastra archivos de audio a la app para crear canales de sampler.',
 chVoice:'Voz',voiceTitle:'Voz: grabar y limpiar',micRec:'Grabar voz',micStop:'Detener grabación',micBeat:'Con la base sonando',micHint:'Si grabas con la base sonando, usa auriculares para que el micrófono no capte la música. Después pulsa Limpiar voz.',micNo:'El micrófono no está disponible en esta vista. Graba con otra app y arrastra el archivo aquí, o usa la app instalada.',nr:'Reducción de ruido',clar:'Claridad de voz',cleanBtn:'Procesar voz',origBtn:'Restaurar original',cleaning:'Procesando voz…',cleaned:'Voz procesada lista',voiceTake:'toma',needSample:'Primero graba o carga un audio',cleanTag:'procesada',
 myProjects:'Mis proyectos',pList:'Mis proyectos…',untitled:'Sin título',current:'Abierto',open:'Abrir',rename:'Renombrar',saveName:'Guardar',confirmDel:'¿Borrar? Toca otra vez',newProjName:'Proyecto',myProject:'Mi proyecto',copySuffix:'copia',pWav:'Exportar a WAV (24 bits)',wavNA:'WAV no está disponible en esta vista: usa MP3 o abre la app en ram78ram.github.io/onda-studio',delDone:'Proyecto borrado',openDone:'Abierto: ',
@@ -396,7 +410,7 @@ ft_lowpass:'Low-pass',ft_highpass:'High-pass',ft_bandpass:'Band-pass',on:'On',up
 liveHint:'Tap a pattern to launch or stop it. Several can play at once; changes land at the start of the next bar.',stopAll:'Stop all',liveOn:'Playing',liveQ:'Queued…',liveOff:'Tap to launch',
 vol:'Volume',pan:'Pan',revSend:'Reverb',dlySend:'Delay',mute:'Mute',solo:'Solo',master:'Master',eqLo:'Low (dB)',eqMid:'Mid (dB)',eqHi:'High (dB)',comp:'Compressor',revRet:'Reverb return',dlyTime:'Delay time',dlyFb:'Feedback',on:'On',off:'Off',
 dt25:'1/16',dt50:'1/8',dt75:'Dotted 1/8',dt100:'1/4',
-pNew:'New project',pDemo:'Load demo',pMp3:'Export to MP3',pJson:'Download project with samples (.json)',pCopy:'Copy project (no samples)',pImport:'Import project (.json)',pAuto:'The project and its samples save themselves in this browser.',
+pNew:'New project',pDemo:'Load demo',pMp3:'Export to MP3',pJson:'Download project with samples (.json)',pCopy:'Copy project (no samples)',pImport:'Import project, MIDI or FL Studio (.flp)',pStems:'Export separate tracks (ZIP)',pMidi:'Export MIDI (.mid)',pDrive:'Save a copy to the cloud (Google Drive…)',pFull:'Full screen (landscape)',stemsNone:'No tracks with sound to export',stemsWork:'Exporting track',stemsDone:'Tracks exported:',midiDone:'MIDI exported',midiEmpty:'No notes to export',impDone:'Imported:',impCh:'channels',impPat:'patterns',impEmpty:'The file has no notes that can be imported',impFlpNote:'From FL Studio only tempo, channels and notes are imported; not sounds, samples, mixing or playlist',preparing:'Preparing copy…',driveApp:'In the share list pick Google Drive. To restore it: Project › Import and pick the file from Drive.',driveWeb:'Copy downloaded. Upload it to drive.google.com; to restore it use Import.',driveOk:'Copy sent',rotateHint:'Turn your phone: the app adapts to landscape (turn on auto-rotate).',channel:'Channel',pAuto:'The project and its samples save themselves in this browser.',
 sampleSaved:'Sample loaded and saved',sampleNoStore:'Sample loaded, but this browser won’t let it be saved',sampleMissing:'Sample not found: load it again.',loading:'Loading sample…',dropHint:'Drag audio files onto the app to create sampler channels.',
 chVoice:'Vocals',voiceTitle:'Vocals: record and clean up',micRec:'Record vocals',micStop:'Stop recording',micBeat:'With the beat playing',micHint:'If you record with the beat playing, wear headphones so the mic doesn’t pick up the music. Then press Clean up vocals.',micNo:'The microphone isn’t available in this view. Record with another app and drag the file here, or use the installed app.',nr:'Noise reduction',clar:'Vocal clarity',cleanBtn:'Process vocals',origBtn:'Restore original',cleaning:'Processing vocals…',cleaned:'Processed vocals ready',voiceTake:'take',needSample:'Record or load audio first',cleanTag:'processed',
 myProjects:'My projects',pList:'My projects…',untitled:'Untitled',current:'Open',open:'Open',rename:'Rename',saveName:'Save',confirmDel:'Delete? Tap again',newProjName:'Project',myProject:'My project',copySuffix:'copy',pWav:'Export to WAV (24-bit)',wavNA:'WAV isn’t available in this view: use MP3 or open the app at ram78ram.github.io/onda-studio',delDone:'Project deleted',openDone:'Opened: ',
@@ -1716,13 +1730,129 @@ async function saveFile(name,data){
  if(dl){try{await dl.save({filename:name,data});toast(t('saved'))}catch(err){toast(err&&err.code==='declined'?t('declined'):t('dlNA'))}return}
  try{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(t('saved'));setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('dlNA'))}
 }
-$('mJson').onclick=async()=>{closeMenu();const o=JSON.parse(snap()),sm={};
+async function projectBlob(){const o=JSON.parse(snap()),sm={};
  for(const k of allKeys(S)){try{const r=await IDB.get(k);if(r)sm[k]={name:r.name,b64:b64(r.data)}}catch(e){}}
- if(Object.keys(sm).length)o.samples=sm;
- saveFile(slug(S.name||'onda-proyecto')+'.json',JSON.stringify(o))};
-$('mCopy').onclick=()=>{closeMenu();navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast(t('copied')),()=>toast(t('copyFail')))};
+ if(Object.keys(sm).length)o.samples=sm;return new Blob([JSON.stringify(o)],{type:'application/json'})}
+$('mJson').onclick=async()=>{closeMenu();saveFile(slug(S.name||'onda-proyecto')+'.json',await projectBlob())};
+$('mDrive').onclick=async()=>{closeMenu();toast(t('preparing'),true);const b=await projectBlob(),name=slug(S.name||'onda-proyecto')+'-'+new Date().toISOString().slice(0,10)+'.json';
+ if(!isApp()){const f=new File([b],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name});toast(t('driveOk'));return}catch(e){if(e&&e.name==='AbortError'){toast(t('declined'));return}}}}
+ await saveFile(name,b);setTimeout(()=>toast(t(isApp()?'driveApp':'driveWeb')),1600)};
+$('mFull').onclick=async()=>{closeMenu();try{if(document.fullscreenElement){await document.exitFullscreen();try{screen.orientation.unlock()}catch(e){}return}
+ await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await screen.orientation.lock('landscape')}catch(e){toast(t('rotateHint'))}}catch(e){toast(t('rotateHint'))}};
+/* ---------- Pistas separadas (stems) ---------- */
+const CRCT=(()=>{const tb=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;tb[n]=c>>>0}return tb})();
+function crc32(u){let c=~0;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return~c>>>0}
+function zipFiles(files){const en=new TextEncoder(),parts=[],cd=[];let off=0,cdl=0;
+ for(const f of files){const nm=en.encode(f.name),crc=crc32(f.data),n=f.data.length,h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,n,true);h.setUint32(22,n,true);h.setUint16(26,nm.length,true);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,n,true);c.setUint32(24,n,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  parts.push(h.buffer,nm,f.data);cd.push(c.buffer,nm);off+=30+nm.length+n;cdl+=46+nm.length}
+ const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,e.buffer],{type:'application/zip'})}
+const hasContent=c=>c.clips?c.clips.length>0:S.patterns.some(p=>(p.notes[c.id]||[]).length||(p.steps[c.id]||[]).some(Boolean));
+let stemBusy=false;
+$('mStems').onclick=async()=>{closeMenu();if(stemBusy)return;const all=mixList(),list=all.filter(c=>!c.mute&&hasContent(c)&&(!c.clips||S.mode==='song'));if(!list.length){toast(t('stemsNone'));return}
+ stemBusy=true;const keep=all.map(c=>c.solo),files=[];
+ try{for(let i=0;i<list.length;i++){all.forEach(c=>c.solo=false);list[i].solo=true;const b=await renderOut();if(!b)return;toast(t('stemsWork')+' '+(i+1)+'/'+list.length,true);
+   files.push({name:String(i+1).padStart(2,'0')+'-'+slug(list[i].name)+'.wav',data:new Uint8Array(encodeWav(b))});await idle()}}
+ catch(e){toast(String(e&&e.message||e));return}
+ finally{all.forEach((c,i)=>c.solo=keep[i]);E&&E.sync();stemBusy=false}
+ await saveFile(outName('zip').replace(/\.zip$/,'-stems.zip'),zipFiles(files));setTimeout(()=>toast(t('stemsDone')+' '+files.length),1500)};
+/* ---------- MIDI ---------- */
+const GMD={kick:36,snare:38,clap:39,hat:42,ohat:46,tom:45,rim:37,perc:56,crash:49,shaker:82,snap:75};
+const GMP={bass:38,sub:38,reese:38,bass808:38,acid:38,wobble:38,lead:81,supersaw:81,chip:80,pluck:45,pad:88,keys:4,strings:48,brass:61,organ:16};
+function vlq(n){const b=[n&127];while(n>>=7)b.unshift((n&127)|128);return b}
+function midiTrack(evs){evs.sort((a,b)=>a.t-b.t||a.o-b.o);const out=[];let last=0;for(const e of evs){for(const x of vlq(e.t-last))out.push(x);for(const x of e.d)out.push(x);last=e.t}out.push(0,0xff,0x2f,0);
+ const L=out.length;return[0x4d,0x54,0x72,0x6b,(L>>>24)&255,(L>>>16)&255,(L>>>8)&255,L&255].concat(out)}
+function buildMidi(){
+ const PPQ=96,TS=PPQ/4,en=new TextEncoder(),meta=(ty,b)=>({t:0,o:0,d:[0xff,ty,...vlq(b.length),...b]});let total,pl;
+ if(S.mode==='song'&&songLen()){total=songLen()*16;pl=playList}else{const cp=curPat();total=cp.len;pl=g=>[{p:cp,s:g%cp.len}]}
+ const tempo=Math.round(6e7/S.bpm),tracks=[midiTrack([meta(3,[...en.encode(S.name||'Onda Studio')]),{t:0,o:0,d:[0xff,0x51,3,(tempo>>16)&255,(tempo>>8)&255,tempo&255]},{t:0,o:0,d:[0xff,0x58,4,4,2,24,8]}])];
+ let mc=0,notes=0;
+ for(const c of S.channels){const drum=c.type==='drum';let ch=9;if(!drum){if(mc===9)mc++;ch=mc%16;mc++;if(ch===9)ch=10}
+  const evs=[meta(3,[...en.encode(c.name)])];if(!drum)evs.push({t:0,o:0,d:[0xc0|ch,GMP[c.preset]??0]});const n0=evs.length;
+  const note=(tt,l,k,v)=>{k=clamp(k,0,127);evs.push({t:tt,o:1,d:[0x90|ch,k,v]},{t:tt+Math.max(1,l),o:0,d:[0x80|ch,k,0]})};
+  for(let g=0;g<total;g++)for(const{p,s}of pl(g)){const ns=p.notes[c.id];
+   if(ns&&ns.length){for(const n of ns)if(n.s===s)note(g*TS,n.l*TS,drum?GMD[c.drum]:n.n,clamp(Math.round((n.v||.85)*127),1,127))}
+   else{const st=p.steps[c.id];if(st&&st[s])note(g*TS,TS/2,drum?GMD[c.drum]:60,st[s]===2?127:92)}}
+  if(evs.length>n0){notes+=(evs.length-n0)/2;tracks.push(midiTrack(evs))}}
+ if(!notes)return null;
+ const head=[0x4d,0x54,0x68,0x64,0,0,0,6,0,1,(tracks.length>>8)&255,tracks.length&255,0,PPQ];
+ return new Uint8Array(head.concat(...tracks))}
+$('mMidi').onclick=async()=>{closeMenu();const m=buildMidi();if(!m){toast(t('midiEmpty'));return}await saveFile(outName('mid'),new Blob([m],{type:'audio/midi'}));setTimeout(()=>toast(t('midiDone')),1500)};
+function parseMidi(ab){const d=new Uint8Array(ab);let p=0;const u32=()=>(d[p++]<<24|d[p++]<<16|d[p++]<<8|d[p++])>>>0,u16=()=>d[p++]<<8|d[p++],str=n=>{let x='';for(let i=0;i<n;i++)x+=String.fromCharCode(d[p+i]);p+=n;return x};
+ if(str(4)!=='MThd')throw 0;const hl=u32();u16();const nt=u16(),div=u16();p=8+hl;if(div&0x8000||!div)throw 0;
+ const tracks=[];let tempo=0;
+ for(let i=0;i<nt&&p+8<=d.length;i++){const id=str(4),len=u32(),end=Math.min(d.length,p+len);if(id!=='MTrk'){p=end;continue}
+  let tt=0,run=0,name='';const notes=[],open={},prog={},vl=()=>{let v=0,b;do{b=d[p++];v=(v<<7)|(b&127)}while(b&128&&p<end);return v};
+  while(p<end){tt+=vl();let st=d[p];if(st&128){p++;if(st<0xf0)run=st}else st=run;if(!st)break;
+   if(st===0xff){const ty=d[p++],l=vl();if(ty===0x51&&!tempo)tempo=d[p]<<16|d[p+1]<<8|d[p+2];if(ty===3&&!name)name=new TextDecoder().decode(d.subarray(p,p+l)).replace(/\0/g,'').trim();p+=l}
+   else if(st===0xf0||st===0xf7)p+=vl();
+   else{const ty=st&0xf0,ch=st&15,a=d[p++],b=(ty===0xc0||ty===0xd0)?0:d[p++],k=ch*128+a;
+    if(ty===0x90&&b>0)(open[k]=open[k]||[]).push({t:tt,v:b});
+    else if(ty===0x80||ty===0x90){const q=open[k];if(q&&q.length){const o=q.shift();notes.push({ch,n:a,t:o.t,l:tt-o.t,v:o.v})}}
+    else if(ty===0xc0&&prog[ch]==null)prog[ch]=a}}
+  p=end;tracks.push({name,notes,prog})}
+ return{div,tempo:tempo||500000,tracks}}
+function drumFromGM(n){if(n<=36)return'kick';return{37:'rim',38:'snare',40:'snare',39:'clap',42:'hat',44:'hat',46:'ohat',51:'ohat',53:'ohat',59:'ohat',41:'tom',43:'tom',45:'tom',47:'tom',48:'tom',50:'tom',49:'crash',52:'crash',55:'crash',57:'crash',56:'perc',54:'shaker',69:'shaker',70:'shaker',82:'shaker',75:'snap'}[n]||'perc'}
+function drumFromName(x){x=(x||'').toLowerCase();if(/kick|bombo|\bbd\b|bassdrum/.test(x))return'kick';if(/snare|caja|\bsd\b/.test(x))return'snare';if(/clap|palma/.test(x))return'clap';if(/open.?h|ohat|\boh\b/.test(x))return'ohat';if(/hat|\bhh\b/.test(x))return'hat';if(/\btom/.test(x))return'tom';if(/\brim/.test(x))return'rim';if(/crash|cymbal|ride|platillo/.test(x))return'crash';if(/shak/.test(x))return'shaker';if(/snap/.test(x))return'snap';if(/perc|cowbell|conga|bongo/.test(x))return'perc';return null}
+function presetFor(prog,name,avg){const x=(name||'').toLowerCase(),R=[[/808/,'bass808'],[/bass|bajo|\bsub/,'bass'],[/pad|atmos/,'pad'],[/string|cuerda|violin/,'strings'],[/brass|metal|horn|trump/,'brass'],[/organ|órgano/,'organ'],[/piano|key|rhodes|tecla/,'keys'],[/pluck|guitar|guitarra|harp/,'pluck'],[/saw/,'supersaw'],[/lead/,'lead']];
+ for(const[r,v]of R)if(r.test(x))return v;
+ if((prog>=32&&prog<=39)||avg<45)return'bass';if(prog>=88&&prog<=95)return'pad';if(prog>=40&&prog<=51)return'strings';if(prog>=56&&prog<=63)return'brass';if(prog>=16&&prog<=23)return'organ';if(prog>=0&&prog<=7)return'keys';if(prog>=24&&prog<=31)return'pluck';return'lead'}
+function midiToSrc(m){const q=m.div/4,groups={};
+ m.tracks.forEach((tr,ti)=>{for(const n of tr.notes){const drum=n.ch===9,dk=drum?drumFromGM(n.n):null,key=drum?'d'+dk:'t'+ti+'c'+n.ch;
+  (groups[key]=groups[key]||{key,name:drum?null:(tr.name||('MIDI '+(ti+1))),drum:dk,prog:tr.prog[n.ch]??-1,notes:[]}).notes.push({s:Math.round(n.t/q),l:Math.max(1,Math.round(n.l/q)),n:n.n,v:n.v/127})}});
+ const chans=Object.values(groups);let end=0;
+ for(const g of chans){let a=0;for(const n of g.notes){a+=n.n;end=Math.max(end,n.s+n.l)}if(!g.drum)g.preset=presetFor(g.prog,g.name,a/g.notes.length)}
+ const nc=Math.ceil(Math.max(1,end)/64),pats=[];
+ for(let k=0;k<nc&&k<64;k++){const notes=[];for(const g of chans)for(const n of g.notes)if(n.s>=k*64&&n.s<k*64+64)notes.push({ck:g.key,s:n.s-k*64,l:Math.min(n.l,k*64+64-n.s),n:n.n,v:n.v});
+  if(notes.length)pats.push({name:'MIDI '+(k+1),notes,len:k===nc-1?(LENS.find(L=>L>=Math.max(16,end-k*64))||64):64,at:k*4})}
+ return{bpm:6e7/m.tempo,chans,pats}}
+/* ---------- FL Studio (.flp): solo tempo, canales y notas de los patrones ---------- */
+function parseFlp(ab){const d=new Uint8Array(ab),dv=new DataView(ab),s4=o=>String.fromCharCode(d[o],d[o+1],d[o+2],d[o+3]);
+ if(s4(0)!=='FLhd')throw 0;const hl=dv.getUint32(4,true),ppq=dv.getUint16(12,true)||96;let p=8+hl;if(s4(p)!=='FLdt')throw 0;p+=8;
+ let uni=null,tempo=0,cur=-1,cp=0,chanZone=true;const chans={},pats={};
+ const dec=b=>{let u=uni;if(u==null)u=b.length>1&&b[1]===0;let x='';if(u){for(let i=0;i+1<b.length;i+=2)x+=String.fromCharCode(b[i]|b[i+1]<<8)}else for(const c of b)x+=String.fromCharCode(c);return x.replace(/\0/g,'').trim()};
+ while(p<d.length){const id=d[p++];let val=0,data=null;
+  if(id<64)val=d[p++];else if(id<128){val=dv.getUint16(p,true);p+=2}else if(id<192){val=dv.getUint32(p,true);p+=4}
+  else{let l=0,sh=0,b;do{b=d[p++];l+=(b&127)*2**sh;sh+=7}while(b&128&&p<d.length);data=d.subarray(p,p+l);p+=l}
+  if(id===199&&data){const v=String.fromCharCode(...data).replace(/\0/g,'').split('.').map(Number);uni=v[0]>11||(v[0]===11&&v[1]>=5)}
+  else if(id===156)tempo=val/1000;
+  else if(id===66&&!tempo)tempo=val;
+  else if(id===64){cur=val;chans[val]=chans[val]||{name:'',sample:''}}
+  else if((id===99||id===233)&&cur>=0)chanZone=false;
+  else if((id===192||id===203)&&data&&cur>=0&&chanZone){const nm=dec(data);if(nm&&(id===203||!chans[cur].name))chans[cur].name=nm}
+  else if(id===196&&data&&cur>=0&&chanZone)chans[cur].sample=dec(data);
+  else if(id===65){cp=val;pats[val]=pats[val]||{name:'',notes:[]}}
+  else if(id===193&&data){(pats[cp]=pats[cp]||{name:'',notes:[]}).name=dec(data)}
+  else if(id===224&&data){const P=pats[cp]=pats[cp]||{name:'',notes:[]};for(let o=0;o+24<=data.length;o+=24){const b=data.byteOffset+o;P.notes.push({pos:dv.getUint32(b,true),ch:dv.getUint16(b+6,true),len:dv.getUint32(b+8,true),key:dv.getUint16(b+12,true)&127,vel:data[o+21]})}}}
+ return{ppq,tempo,chans,pats:Object.keys(pats).sort((a,b)=>a-b).map(k=>pats[k])}}
+function flpToSrc(f){const q=Math.max(1,f.ppq/4),used=[],chans=[];
+ for(const P of f.pats)for(const n of P.notes)if(!used.includes(n.ch))used.push(n.ch);used.sort((a,b)=>a-b);
+ for(const i of used){const c=f.chans[i]||{name:'',sample:''},nm=(c.name||(c.sample?c.sample.split(/[\\/]/).pop().replace(/\.\w+$/,''):'')||(t('channel')+' '+(i+1))).slice(0,24),dr=drumFromName(nm);
+  let a=0,k=0;for(const P of f.pats)for(const n of P.notes)if(n.ch===i){a+=n.key;k++}chans.push({key:i,name:nm,drum:dr,preset:dr?null:presetFor(-1,nm,k?a/k:60)})}
+ const pats=f.pats.filter(P=>P.notes.length).map((P,i)=>({name:P.name||(t('pattern')+' '+(i+1)),notes:P.notes.map(n=>({ck:n.ch,s:Math.round(n.pos/q),l:Math.max(1,Math.round(n.len/q)),n:n.key,v:clamp((n.vel||100)/128,.05,1)}))}));
+ return{bpm:f.tempo||120,chans,pats}}
+function buildProject(src){
+ const o=blank(false),cm={};o.bpm=clamp(Math.round(src.bpm||120),40,240);o.patterns=[];o.song=[[],[],[],[]];
+ src.chans.slice(0,24).forEach((c,i)=>{const ch=c.drum?drumCh(c.drum,COLORS[i%8]):synthCh(c.name||'Synth',c.preset||'lead',COLORS[i%8]);if(c.name)ch.name=c.name.slice(0,24);o.channels.push(ch);cm[c.key]=ch});
+ let bar=0;
+ src.pats.forEach((P,k)=>{let end=16;for(const n of P.notes)end=Math.max(end,n.s+1);const len=P.len||LENS.find(L=>L>=end)||64,p=mkPat(String(P.name||t('pattern')+' '+(k+1)).slice(0,24));p.len=len;
+  for(const n of P.notes){const ch=cm[n.ck];if(!ch||n.s<0||n.s>=len)continue;
+   if(ch.type==='drum'){const st=p.steps[ch.id]||(p.steps[ch.id]=Array(len).fill(0));st[n.s]=Math.max(st[n.s],n.v>.86?2:1)}
+   else(p.notes[ch.id]||(p.notes[ch.id]=[])).push({s:n.s,l:clamp(n.l,1,len-n.s),n:clamp(n.n,0,127),v:clamp(n.v,.05,1)})}
+  o.patterns.push(p);const at=P.at??bar;if(at<256)o.song[0][at]=p.id;bar=at+len/16});
+ if(!o.patterns.length)o.patterns.push(mkPat(t('pattern')+' 1'));
+ o.cur=o.patterns[0].id;o.sel=o.channels[0]?.id||null;o.bars=clamp(Math.ceil(Math.max(16,bar)/4)*4,16,256);if(src.pats.length)o.mode='song';
+ return valid(o)}
+function importSrc(src,fname,note){if(!src.pats.length||!src.chans.length){toast(t('impEmpty'));return}
+ newProject(buildProject(src),fname.replace(/\.[^.]+$/,'').slice(0,40));toast(t('impDone')+' '+Math.min(24,src.chans.length)+' '+t('impCh')+', '+src.pats.length+' '+t('impPat')+(note?'. '+note:''))}
 $('mImport').onclick=()=>{closeMenu();$('importFile').click()};
+$('mCopy').onclick=()=>{closeMenu();navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast(t('copied')),()=>toast(t('copyFail')))};
 $('importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const ext=(f.name.split('.').pop()||'').toLowerCase();
+ if(ext==='mid'||ext==='midi'){try{importSrc(midiToSrc(parseMidi(await f.arrayBuffer())),f.name)}catch(err){toast(t('badFile'))}return}
+ if(ext==='flp'){try{importSrc(flpToSrc(parseFlp(await f.arrayBuffer())),f.name,t('impFlpNote'))}catch(err){toast(t('badFile'))}return}
  try{const raw=JSON.parse(await f.text()),sm=raw&&raw.samples;if(raw)delete raw.samples;const o=valid(raw);if(!o)throw 0;
   if(sm&&typeof sm==='object')for(const k of Object.keys(sm)){try{const ab=unb64(sm[k].b64);BUF[k]=await decode(ab);SMISS.delete(k);IDB.put(k,{name:String(sm[k].name||''),data:ab}).catch(()=>{})}catch(e){}}
   newProject(o,String(o.name||f.name.replace(/\.json$/i,'')).slice(0,40));toast(t('imported'))}catch(err){toast(t('badFile'))}};
@@ -1881,7 +2011,7 @@ function boot(d){
  if(!l.length){const old=valid(LS.get('onda.project.v1',null)),st=old||demo();st.name=st.name||(old?t('myProject'):'Demo');curId=nid();PJ.put(curId,st);l=[{id:curId,name:st.name,t:Date.now()}];PJ.setList(l);LS.set('onda.current',curId)}
  if(!curId||!l.some(x=>x.id===curId))curId=l[0].id;
  S=valid(d)||valid(PJ.get(curId))||demo();if(S.name==null)S.name='Demo';
- if(window.claude?.use)$('mWav').hidden=true;
+ if(window.claude?.use){$('mWav').hidden=true;$('mStems').hidden=true;$('mFull').hidden=true}
  window.claude?.hot?.snapshot?.(()=>S);
  applyLang();showView(view);updTransport();requestAnimationFrame(frame);loadStoredSamples(true);
  if(prefs.always||!LS.get('onda.toured',false))setTimeout(()=>tour(0),400);
