@@ -315,7 +315,8 @@ p_bass:'Bajo',p_lead:'Lead',p_pluck:'Pluck',p_pad:'Pad',p_keys:'Teclas',p_sub:'S
 w_sine:'Seno',w_square:'Cuadrada',w_sawtooth:'Sierra',w_triangle:'Triángulo',
 rollCh:'Canal',rollClear:'Borrar notas',octUp:'Subir octava',octDn:'Bajar octava',
 rollHint:'Toca la cuadrícula para crear una nota y arrastra para alargarla. Toca una nota para borrarla, arrastra su centro para moverla o su borde derecho para cambiar la duración. Toca las teclas de la izquierda para escuchar.',
-songHint:'Elige un patrón arriba y toca las celdas para colocarlo. Toca un número de compás para empezar desde ahí. Cambia el modo a Canción para escuchar el arreglo.',track:'Pista',addBars:'Añadir 8 compases',
+songHint:'Elige un patrón arriba y toca las celdas para colocarlo. Toca un número de compás para empezar desde ahí. Cambia el modo a Canción para escuchar el arreglo.',key:'Tonalidad',keyAuto:'Automática',scale:'Escala',sc_chromatic:'Cromática',sc_major:'Mayor',sc_minor:'Menor',sc_pentmin:'Pentatónica menor',sc_pentmaj:'Pentatónica mayor',tamt:'Afinación automática',tspd:'Naturalidad',des:'De-esser (eses)',procHint:'Procesar voz parte siempre de la grabación original: quita ruido, aclara, afina y suaviza las eses. Pon un control en 0 para saltarte ese paso. Naturalidad en 0 da el efecto robótico.',keyFound:'Tonalidad detectada: ',
+track:'Pista',addBars:'Añadir 8 compases',
 addTrack:'+ Pista de audio',audioTrack:'Audio',zIn:'Acercar',zOut:'Alejar',audioHint:'Pistas de audio: graba tu voz o arrastra archivos de audio aquí. Mueve los clips arrastrándolos, recorta desde los bordes y tócalos para ver sus opciones. Suenan en modo Canción.',
 trackTitle:'Pista de audio',recHere:'Grabar en esta pista',recHint:'Graba desde el marcador de inicio de la canción, en modo Canción, con la base sonando. Usa audífonos. Si quedó un poco desfasado, corrígelo con Ajuste fino en el clip.',loadAudio:'Cargar audio',fxBtn:'Efectos',delTrack:'Borrar pista',
 clipTitle:'Clip',gain:'Volumen',fadeIn:'Fundido de entrada (s)',fadeOut:'Fundido de salida (s)',nudge:'Ajuste fino (s)',split:'Dividir',splitHint:'Divide en el cabezal si está sobre el clip; si no, a la mitad.',dupClip:'Duplicar',delClip:'Borrar clip',recording:'Grabando…',noAudio:'Pista vacía: graba o carga audio',
@@ -327,7 +328,7 @@ vol:'Volumen',pan:'Panorama',revSend:'Reverb',dlySend:'Delay',mute:'Silenciar',s
 dt25:'1/16',dt50:'1/8',dt75:'1/8 con puntillo',dt100:'1/4',
 pNew:'Proyecto nuevo',pDemo:'Cargar demo',pMp3:'Exportar a MP3',pJson:'Descargar proyecto con samples (.json)',pCopy:'Copiar proyecto (sin samples)',pImport:'Importar proyecto (.json)',pAuto:'El proyecto y sus samples se guardan solos en este navegador.',
 sampleSaved:'Sample cargado y guardado',sampleNoStore:'Sample cargado, pero este navegador no permite guardarlo',sampleMissing:'Sample no encontrado: vuelve a cargarlo.',loading:'Cargando sample…',dropHint:'Arrastra archivos de audio a la app para crear canales de sampler.',
-chVoice:'Voz',voiceTitle:'Voz: grabar y limpiar',micRec:'Grabar voz',micStop:'Detener grabación',micBeat:'Con la base sonando',micHint:'Si grabas con la base sonando, usa auriculares para que el micrófono no capte la música. Después pulsa Limpiar voz.',micNo:'El micrófono no está disponible en esta vista. Graba con otra app y arrastra el archivo aquí, o usa la app instalada.',nr:'Reducción de ruido',clar:'Claridad de voz',cleanBtn:'Limpiar voz',origBtn:'Restaurar original',cleaning:'Limpiando voz…',cleaned:'Voz limpia lista',voiceTake:'toma',needSample:'Primero graba o carga un audio',cleanTag:'limpia',
+chVoice:'Voz',voiceTitle:'Voz: grabar y limpiar',micRec:'Grabar voz',micStop:'Detener grabación',micBeat:'Con la base sonando',micHint:'Si grabas con la base sonando, usa auriculares para que el micrófono no capte la música. Después pulsa Limpiar voz.',micNo:'El micrófono no está disponible en esta vista. Graba con otra app y arrastra el archivo aquí, o usa la app instalada.',nr:'Reducción de ruido',clar:'Claridad de voz',cleanBtn:'Procesar voz',origBtn:'Restaurar original',cleaning:'Procesando voz…',cleaned:'Voz procesada lista',voiceTake:'toma',needSample:'Primero graba o carga un audio',cleanTag:'procesada',
 myProjects:'Mis proyectos',pList:'Mis proyectos…',untitled:'Sin título',current:'Abierto',open:'Abrir',rename:'Renombrar',saveName:'Guardar',confirmDel:'¿Borrar? Toca otra vez',newProjName:'Proyecto',myProject:'Mi proyecto',copySuffix:'copia',pWav:'Exportar a WAV (24 bits)',wavNA:'WAV no está disponible en esta vista: usa MP3 o abre la app en ram78ram.github.io/onda-studio',delDone:'Proyecto borrado',openDone:'Abierto: ',
 patLen:'Longitud',barW:'compás',barsW:'compases',patDouble:'Repetir ×2',page:'Compás',
 rendering:'Renderizando audio…',encoding:'Codificando MP3…',saved:'Archivo guardado',dlNA:'La descarga no está disponible en esta vista.',declined:'Descarga cancelada',copied:'Proyecto copiado al portapapeles',copyFail:'No se pudo copiar',imported:'Proyecto importado',badFile:'Archivo no válido',newDone:'Proyecto nuevo creado. Los anteriores siguen en Mis proyectos.',demoDone:'Demo cargada',sampleOk:'Sample cargado',sampleBad:'No se pudo leer ese audio',libFail:'No se pudo cargar el codificador MP3',emptySong:'La canción está vacía: coloca patrones en la pestaña Canción.',octIs:'Octava del teclado: ',
@@ -353,7 +354,8 @@ p_bass:'Bass',p_lead:'Lead',p_pluck:'Pluck',p_pad:'Pad',p_keys:'Keys',p_sub:'Sub
 w_sine:'Sine',w_square:'Square',w_sawtooth:'Saw',w_triangle:'Triangle',
 rollCh:'Channel',rollClear:'Clear notes',octUp:'Octave up',octDn:'Octave down',
 rollHint:'Tap the grid to create a note and drag to lengthen it. Tap a note to delete it, drag its middle to move it or its right edge to change its length. Tap the keys on the left to listen.',
-songHint:'Pick a pattern above and tap cells to place it. Tap a bar number to start from there. Switch the mode to Song to hear the arrangement.',track:'Track',addBars:'Add 8 bars',
+songHint:'Pick a pattern above and tap cells to place it. Tap a bar number to start from there. Switch the mode to Song to hear the arrangement.',key:'Key',keyAuto:'Automatic',scale:'Scale',sc_chromatic:'Chromatic',sc_major:'Major',sc_minor:'Minor',sc_pentmin:'Minor pentatonic',sc_pentmaj:'Major pentatonic',tamt:'Auto-tune',tspd:'Naturalness',des:'De-esser',procHint:'Process vocals always starts from the original recording: removes noise, adds clarity, tunes and softens the S sounds. Set a control to 0 to skip that step. Naturalness at 0 gives the robotic effect.',keyFound:'Detected key: ',
+track:'Track',addBars:'Add 8 bars',
 addTrack:'+ Audio track',audioTrack:'Audio',zIn:'Zoom in',zOut:'Zoom out',audioHint:'Audio tracks: record your vocals or drag audio files here. Drag clips to move them, trim from the edges, and tap them for options. They play in Song mode.',
 trackTitle:'Audio track',recHere:'Record on this track',recHint:'Records from the song’s start marker, in Song mode, with the beat playing. Wear headphones. If it ends up slightly off, fix it with Fine offset on the clip.',loadAudio:'Load audio',fxBtn:'Effects',delTrack:'Delete track',
 clipTitle:'Clip',gain:'Volume',fadeIn:'Fade in (s)',fadeOut:'Fade out (s)',nudge:'Fine offset (s)',split:'Split',splitHint:'Splits at the playhead if it is over the clip; otherwise in the middle.',dupClip:'Duplicate',delClip:'Delete clip',recording:'Recording…',noAudio:'Empty track: record or load audio',
@@ -365,7 +367,7 @@ vol:'Volume',pan:'Pan',revSend:'Reverb',dlySend:'Delay',mute:'Mute',solo:'Solo',
 dt25:'1/16',dt50:'1/8',dt75:'Dotted 1/8',dt100:'1/4',
 pNew:'New project',pDemo:'Load demo',pMp3:'Export to MP3',pJson:'Download project with samples (.json)',pCopy:'Copy project (no samples)',pImport:'Import project (.json)',pAuto:'The project and its samples save themselves in this browser.',
 sampleSaved:'Sample loaded and saved',sampleNoStore:'Sample loaded, but this browser won’t let it be saved',sampleMissing:'Sample not found: load it again.',loading:'Loading sample…',dropHint:'Drag audio files onto the app to create sampler channels.',
-chVoice:'Vocals',voiceTitle:'Vocals: record and clean up',micRec:'Record vocals',micStop:'Stop recording',micBeat:'With the beat playing',micHint:'If you record with the beat playing, wear headphones so the mic doesn’t pick up the music. Then press Clean up vocals.',micNo:'The microphone isn’t available in this view. Record with another app and drag the file here, or use the installed app.',nr:'Noise reduction',clar:'Vocal clarity',cleanBtn:'Clean up vocals',origBtn:'Restore original',cleaning:'Cleaning up vocals…',cleaned:'Clean vocals ready',voiceTake:'take',needSample:'Record or load audio first',cleanTag:'clean',
+chVoice:'Vocals',voiceTitle:'Vocals: record and clean up',micRec:'Record vocals',micStop:'Stop recording',micBeat:'With the beat playing',micHint:'If you record with the beat playing, wear headphones so the mic doesn’t pick up the music. Then press Clean up vocals.',micNo:'The microphone isn’t available in this view. Record with another app and drag the file here, or use the installed app.',nr:'Noise reduction',clar:'Vocal clarity',cleanBtn:'Process vocals',origBtn:'Restore original',cleaning:'Processing vocals…',cleaned:'Processed vocals ready',voiceTake:'take',needSample:'Record or load audio first',cleanTag:'processed',
 myProjects:'My projects',pList:'My projects…',untitled:'Untitled',current:'Open',open:'Open',rename:'Rename',saveName:'Save',confirmDel:'Delete? Tap again',newProjName:'Project',myProject:'My project',copySuffix:'copy',pWav:'Export to WAV (24-bit)',wavNA:'WAV isn’t available in this view: use MP3 or open the app at ram78ram.github.io/onda-studio',delDone:'Project deleted',openDone:'Opened: ',
 patLen:'Length',barW:'bar',barsW:'bars',patDouble:'Repeat ×2',page:'Bar',
 rendering:'Rendering audio…',encoding:'Encoding MP3…',saved:'File saved',dlNA:'Downloads are not available in this view.',declined:'Download cancelled',copied:'Project copied to clipboard',copyFail:'Could not copy',imported:'Project imported',badFile:'Invalid file',newDone:'New project created. Your others are still in My projects.',demoDone:'Demo loaded',sampleOk:'Sample loaded',sampleBad:'Could not read that audio',libFail:'Could not load the MP3 encoder',emptySong:'The song is empty: place patterns in the Song tab.',octIs:'Keyboard octave: ',
@@ -532,6 +534,100 @@ async function cleanVoice(src,amt,clar){
  for(let c=0;c<ch;c++){const d=r.getChannelData(c);if(amt>0)expand(d,sr,amt);for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]))}
  if(pk>0){const k=.89/pk;for(let c=0;c<ch;c++){const d=r.getChannelData(c);for(let i=0;i<d.length;i++)d[i]*=k}}
  return r;
+}
+/* ---------- Afinación automática y de-esser ---------- */
+const SCALES={chromatic:[0,1,2,3,4,5,6,7,8,9,10,11],major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentmin:[0,3,5,7,10],pentmaj:[0,2,4,7,9]};
+const KPROF={major:[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],minor:[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17]};
+let lastKey=null;
+async function pitchTrack(x,sr){
+ const D=Math.max(1,Math.round(sr/11025)),r=sr/D,n=Math.floor(x.length/D),y=new Float32Array(n);
+ for(let i=0;i<n;i++){let s=0;for(let k=0;k<D;k++)s+=x[i*D+k];y[i]=s/D}
+ const W=Math.round(r*.04),H=Math.round(r*.01),tmin=Math.max(2,Math.floor(r/1000)),tmax=Math.ceil(r/70),F=Math.max(0,Math.floor((n-W-tmax)/H)),f0=new Float32Array(F),d=new Float32Array(tmax+2);
+ let gr=0;for(let i=0;i<n;i++)gr+=y[i]*y[i];const grms=Math.sqrt(gr/Math.max(1,n));
+ for(let f=0;f<F;f++){
+  const o=f*H;let e=0;for(let i=0;i<W;i++)e+=y[o+i]*y[o+i];if(Math.sqrt(e/W)<grms*.12)continue;
+  let cum=0,best=-1;d[0]=1;
+  for(let tau=1;tau<=tmax;tau++){let s=0;for(let i=0;i<W;i++){const v=y[o+i]-y[o+i+tau];s+=v*v}cum+=s;d[tau]=cum?s*tau/cum:1}
+  for(let tau=tmin;tau<tmax;tau++)if(d[tau]<.15){while(tau+1<tmax&&d[tau+1]<d[tau])tau++;best=tau;break}
+  if(best>0){const a=d[best-1],b=d[best],c=d[best+1],den=a-2*b+c;f0[f]=r/(den?best+.5*(a-c)/den:best)}
+  if(f%300===299)await idle();
+ }
+ // mediana de 5 y fuera de fotogramas aislados
+ const m=new Float32Array(F);
+ for(let f=0;f<F;f++){if(!f0[f])continue;const w=[];for(let k=-2;k<=2;k++){const v=f0[f+k];if(v)w.push(v)}if(w.length<3)continue;w.sort((a,b)=>a-b);m[f]=w[w.length>>1]}
+ return{hop:H/r,c0:W/r/2,f0:m};
+}
+function detectKey(f0,mode){
+ const h=new Float32Array(12);for(const f of f0)if(f>0){const mi=69+12*Math.log2(f/440);h[((Math.round(mi)%12)+12)%12]++}
+ const corr=(a,b)=>{const ma=a.reduce((x,y)=>x+y)/12,mb=b.reduce((x,y)=>x+y)/12;let s=0,sa=0,sb=0;for(let i=0;i<12;i++){s+=(a[i]-ma)*(b[i]-mb);sa+=(a[i]-ma)**2;sb+=(b[i]-mb)**2}return s/Math.sqrt(sa*sb||1)};
+ let best={k:0,m:'major',c:-2};
+ for(const md of(mode==='minor'||mode==='pentmin'?['minor']:mode==='major'||mode==='pentmaj'?['major']:['major','minor']))
+  for(let k=0;k<12;k++){const p=KPROF[md].map((_,i)=>KPROF[md][(i-k+12)%12]),c=corr(h,p);if(c>best.c)best={k,m:md,c}}
+ return best;
+}
+async function autotune(src,o){
+ const sr=src.sampleRate,ch=src.numberOfChannels,L=src.length,mono=new Float32Array(L);
+ for(let c=0;c<ch;c++){const d=src.getChannelData(c);for(let i=0;i<L;i++)mono[i]+=d[i]/ch}
+ const{hop,c0,f0}=await pitchTrack(mono,sr),F=f0.length;
+ let scale=o.ts||'major',key=+(o.tk??-1);
+ if(scale!=='chromatic'&&key<0){const k=detectKey(f0,scale);key=k.k;if(scale==='major'||scale==='minor')scale=k.m;lastKey=NN[key]+' '+t('sc_'+scale)}else lastKey=null;
+ const sc=SCALES[scale]||SCALES.chromatic,amt=o.tamt??.8,tau=(o.tspd??.3)*.25,al=tau>0?1-Math.exp(-hop/tau):1;
+ const ratio=new Float32Array(F).fill(1);let cs=0,held=null;
+ for(let f=0;f<F;f++){
+  if(!f0[f]){held=null;cs*=.5;continue}
+  const mi=69+12*Math.log2(f0[f]/440);
+  let bt=Math.round(mi),bd=9;for(let c=Math.round(mi)-2;c<=Math.round(mi)+2;c++)if(sc.includes(((c-key)%12+12)%12)&&Math.abs(c-mi)<bd){bd=Math.abs(c-mi);bt=c}
+  if(held==null||(bt!==held&&Math.abs(mi-held)-bd>.15))held=bt;
+  const want=(held-mi)*amt;cs+=(want-cs)*al;ratio[f]=2**(cs/12);
+ }
+ const fi=t=>Math.min(F-1,Math.max(0,Math.round((t/sr-c0)/hop)));
+ const mk=[];for(let tt=0;tt<L;){const f=fi(tt),v=f0[f]>0,P=v?sr/f0[f]:Math.round(sr*.005);mk.push([tt,P,v?ratio[f]:1]);tt+=P}
+ const out=new AudioBuffer({length:L,numberOfChannels:ch,sampleRate:sr});
+ for(let c=0;c<ch;c++){
+  const x=src.getChannelData(c),y=out.getChannelData(c),ws=new Float32Array(L);let to=0,mi=0;
+  while(to<L){
+   while(mi+1<mk.length&&Math.abs(mk[mi+1][0]-to)<=Math.abs(mk[mi][0]-to))mi++;
+   const[ta,P,r]=mk[mi],Pi=Math.max(2,Math.round(P)),a=Math.round(ta),b=Math.round(to);
+   for(let k=-Pi;k<Pi;k++){const si=a+k,di=b+k;if(si<0||si>=L||di<0||di>=L)continue;const w=.5+.5*Math.cos(Math.PI*k/Pi);y[di]+=x[si]*w;ws[di]+=w}
+   to+=P/r;
+  }
+  for(let i=0;i<L;i++)if(ws[i]>1e-3)y[i]/=ws[i];
+  await idle();
+ }
+ return out;
+}
+async function deess(src,amt){
+ const sr=src.sampleRate,ch=src.numberOfChannels,len=src.length;
+ // separación sin desfase: pasa bajos de ida y vuelta, agudos = original - graves
+ const lp=async b=>{const oc=new OfflineAudioContext(ch,len,sr),s=oc.createBufferSource(),f=bq(oc,'lowpass',4500);f.Q.value=.6;s.buffer=b;s.connect(f);f.connect(oc.destination);s.start();return oc.startRendering()};
+ const rev=b=>{for(let c=0;c<ch;c++)b.getChannelData(c).reverse();return b};
+ const tmp=new AudioBuffer({length:len,numberOfChannels:ch,sampleRate:sr});for(let c=0;c<ch;c++)tmp.copyToChannel(src.getChannelData(c),c);
+ const low=rev(await lp(rev(await lp(tmp))));
+ const out=new AudioBuffer({length:len,numberOfChannels:ch,sampleRate:sr});
+ const X=[...Array(ch)].map((_,c)=>src.getChannelData(c)),O=[...Array(ch)].map((_,c)=>out.getChannelData(c)),Hh=[...Array(ch)].map((_,c)=>{const l=low.getChannelData(c),x=X[c],h=new Float32Array(len);for(let i=0;i<len;i++)h[i]=x[i]-l[i];return h});
+ const aA=Math.exp(-1/(sr*.001)),aR=Math.exp(-1/(sr*.06)),gA=Math.exp(-1/(sr*.002)),gR=Math.exp(-1/(sr*.05)),k=.55-.4*amt,minG=10**(-(6+14*amt)/20);
+ let eh=0,ef=0,g=1;
+ for(let i=0;i<len;i++){
+  let a=0,b=0;for(let c=0;c<ch;c++){const u=Math.abs(Hh[c][i]),v=Math.abs(X[c][i]);if(u>a)a=u;if(v>b)b=v}
+  eh=a>eh?aA*eh+(1-aA)*a:aR*eh+(1-aR)*a;ef=b>ef?aA*ef+(1-aA)*b:aR*ef+(1-aR)*b;
+  const th=k*ef,tg=eh>th&&eh>1e-4?Math.max(minG,th/eh):1;g=tg<g?gA*g+(1-gA)*tg:gR*g+(1-gR)*tg;
+  for(let c=0;c<ch;c++)O[c][i]=X[c][i]-Hh[c][i]*(1-g);
+ }
+ return out;
+}
+async function processVoice(src,o){
+ let b=src;lastKey=null;const nr=o.nr??.6,cl=o.clar??.5;
+ if(nr>0||cl>0)b=await cleanVoice(b,nr,cl);
+ if((o.tamt??0)>0)b=await autotune(b,o);
+ if((o.des??.3)>0)b=await deess(b,o.des??.3);
+ return b;
+}
+function tuneUI(id,o){
+ const kv=+(o.tk??-1);
+ return`<div class="ctrls" style="margin-top:10px">
+  <label class="kn"><span>${t('key')}</span><select data-ch="${id}" data-vk="tk"><option value="-1"${kv<0?' selected':''}>${t('keyAuto')}</option>${NN.map((n,i)=>`<option value="${i}"${kv===i?' selected':''}>${n}</option>`).join('')}</select></label>
+  <label class="kn"><span>${t('scale')}</span><select data-ch="${id}" data-vk="ts">${Object.keys(SCALES).map(x=>`<option value="${x}"${(o.ts||'major')===x?' selected':''}>${t('sc_'+x)}</option>`).join('')}</select></label>
+  ${kn(id,'tamt','tamt',0,1,.05,o.tamt??0)}${kn(id,'tspd','tspd',0,1,.05,o.tspd??.3)}${kn(id,'des','des',0,1,.05,o.des??.3)}</div><p class="hint" style="margin:8px 0 0">${t('procHint')}</p>`;
 }
 function encodeWav(b){
  const ch=b.numberOfChannels,n=b.length,ab=new ArrayBuffer(44+n*ch*2),v=new DataView(ab),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
@@ -820,7 +916,7 @@ function renderInst(){
   +`<div class="full voice"><h3>${t('voiceTitle')}</h3>
    <div class="bar" style="margin:0 0 8px"><button id="micBtn" class="${recM?'prim':''}">${recM?t('micStop'):t('micRec')}</button><label class="chk"><input id="micBeat" type="checkbox"${recM&&recM.beat?' checked':''}><span>${t('micBeat')}</span></label><output id="micT" class="pos"></output></div>
    <p class="hint" style="margin:0 0 10px">${t('micHint')}</p>
-   <div class="ctrls">${kn(c.id,'nr','nr',0,1,.05,c.nr??.6)}${kn(c.id,'clar','clar',0,1,.05,c.clar??.5)}</div>
+   <div class="ctrls">${kn(c.id,'nr','nr',0,1,.05,c.nr??.6)}${kn(c.id,'clar','clar',0,1,.05,c.clar??.5)}</div>${tuneUI(c.id,c)}
    <div class="bar" style="margin:10px 0 0"><button id="cleanBtn" class="prim"${BUF[c.sk]&&!busy?'':' disabled'}>${busy?t('cleaning'):t('cleanBtn')}</button>${c.skOrig?`<button id="origBtn">${t('origBtn')}</button>`:''}</div></div>`;
  h+=`</div><div class="bar" style="margin:12px 0 0"><button id="prevBtn">${t('preview')}</button><button id="dupBtn">${t('dupCh')}</button><button id="delBtn">${t('delCh')}</button></div>`;
  el.innerHTML=h;
@@ -873,7 +969,7 @@ function renderClipPanel(){
   h+=`<div class="voice"><h3>${t('clipTitle')} · ${esc(cl.name||'')}</h3><div class="ctrls">
    ${kn(id,'gain','gain',0,2,.01,cl.gain??1)}${kn(id,'fadeIn','fi',0,mx,.01,Math.min(cl.fi||0,mx))}${kn(id,'fadeOut','fo',0,mx,.01,Math.min(cl.fo||0,mx))}${kn(id,'nudge','nudge',-.25,.25,.005,cl.nudge||0)}</div>
    <div class="bar" style="margin:10px 0 0"><button id="clSplit" title="${t('splitHint')}">${t('split')}</button><button id="clDup">${t('dupClip')}</button><button id="clDel">${t('delClip')}</button></div>
-   <div class="ctrls" style="margin-top:10px">${kn(id,'nr','nr',0,1,.05,cl.nr??.6)}${kn(id,'clar','clar',0,1,.05,cl.clar??.5)}</div>
+   <div class="ctrls" style="margin-top:10px">${kn(id,'nr','nr',0,1,.05,cl.nr??.6)}${kn(id,'clar','clar',0,1,.05,cl.clar??.5)}</div>${tuneUI(id,cl)}
    <div class="bar" style="margin:10px 0 0"><button id="clClean" class="prim"${BUF[cl.sk]&&!busy?'':' disabled'}>${busy?t('cleaning'):t('cleanBtn')}</button>${cl.skOrig?`<button id="clOrig">${t('origBtn')}</button>`:''}</div></div>`}
  else if(!tr.clips.length)h+=`<p class="hint">${t('noAudio')}</p>`;
  el.innerHTML=h;
@@ -1090,6 +1186,7 @@ $('inst').addEventListener('change',e=>{
  const el=e.target,c=selCh();if(!c)return;
  if(el.id==='chname'){const v=el.value.trim()||c.name;mut(()=>c.name=v);return}
  if(el.id==='sampFile'){loadSample(c,el.files[0]);return}
+ if(el.dataset.vk){const v=el.dataset.vk==='tk'?+el.value:el.value;mut(()=>c[el.dataset.vk]=v);return}
  if(el.tagName==='SELECT'){const k=el.dataset.k,v=el.value;
   mut(()=>{if(k==='preset'){c.preset=v;c.synth={...PRESETS[v]}}else setPath(c,k,v);if(k==='drum'&&DRUMS.some(d=>t('d_'+d)===c.name))c.name=t('d_'+v)});
   ensureAudio();E.trig(c,AC.currentTime,60,.3,.8)}
@@ -1127,10 +1224,10 @@ async function cleanCh(c){
  const src=BUF[c.sk];if(!src||busy){if(!src)toast(t('needSample'));return}
  busy=true;renderInst();toast(t('cleaning'),true);await idle();
  try{
-  const out=await cleanVoice(c.skOrig&&BUF[c.skOrig]?BUF[c.skOrig]:src,c.nr??.6,c.clar??.5),ab=encodeWav(out),sk=nid(),base=(c.sample||'voz').replace(/ \(.*\)$/,'');
+  const out=await processVoice(c.skOrig&&BUF[c.skOrig]?BUF[c.skOrig]:src,c),ab=encodeWav(out),sk=nid(),base=(c.sample||'voz').replace(/ \(.*\)$/,'');
   BUF[sk]=out;try{await IDB.put(sk,{name:base+' ('+t('cleanTag')+')',data:ab})}catch(e){}
   const old=c.sk;mut(()=>{if(!c.skOrig)c.skOrig=old;c.sk=sk;c.sample=base+' ('+t('cleanTag')+')'});
-  toast(t('cleaned'));preview(c,60);
+  toast(lastKey?t('cleaned')+' · '+t('keyFound')+lastKey:t('cleaned'));preview(c,60);
  }catch(e){toast(String(e&&e.message||e))}
  busy=false;renderInst();
 }
@@ -1221,6 +1318,7 @@ function endClipDrag(e){
 $('song').addEventListener('pointerup',endClipDrag);$('song').addEventListener('pointercancel',endClipDrag);
 $('clipPanel').addEventListener('change',e=>{const tr=trById(selT);if(!tr)return;const el=e.target;
  if(el.id==='trName'){const v=el.value.trim()||tr.name;mut(()=>tr.name=v.slice(0,24))}
+ else if(el.dataset.vk){const o=target(el.dataset.ch);if(o){const v=el.dataset.vk==='tk'?+el.value:el.value;mut(()=>o[el.dataset.vk]=v)}}
  else if(el.id==='trFile'){const f=el.files[0];el.value='';if(f)addAudioClip(tr,f,startG(),0)}});
 $('clipPanel').addEventListener('click',e=>{
  const b=e.target.closest('button');const tr=trById(selT);if(!b||!tr)return;const cl=tr.clips.find(c=>c.id===selC),sd=stepDur();
@@ -1242,9 +1340,9 @@ $('clipPanel').addEventListener('click',e=>{
 });
 async function cleanClip(tr,cl){
  const src=BUF[cl.skOrig]||BUF[cl.sk];if(!src||busy)return;busy=true;renderClipPanel();toast(t('cleaning'),true);await idle();
- try{const out=await cleanVoice(src,cl.nr??.6,cl.clar??.5),sk=nid(),base=(cl.name||'voz').replace(/ \(.*\)$/,'');BUF[sk]=out;
+ try{const out=await processVoice(src,cl),sk=nid(),base=(cl.name||'voz').replace(/ \(.*\)$/,'');BUF[sk]=out;
   try{await IDB.put(sk,{name:base+' ('+t('cleanTag')+')',data:encodeWav(out)})}catch(e){}
-  const old=cl.sk;mut(()=>{if(!cl.skOrig)cl.skOrig=old;cl.sk=sk;cl.name=base+' ('+t('cleanTag')+')'});toast(t('cleaned'))}
+  const old=cl.sk;mut(()=>{if(!cl.skOrig)cl.skOrig=old;cl.sk=sk;cl.name=base+' ('+t('cleanTag')+')'});toast(lastKey?t('cleaned')+' · '+t('keyFound')+lastKey:t('cleaned'))}
  catch(e){toast(String(e&&e.message||e))}
  busy=false;renderClipPanel();
 }
