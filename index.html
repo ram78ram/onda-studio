@@ -98,6 +98,7 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
 .songg .bh{min-height:30px;font-size:12px;color:var(--mut);padding:0}
 .songg .bh.now{background:var(--ac);color:#fff;border-color:var(--ac)}
 .songg .bh.start{box-shadow:inset 0 -3px 0 var(--sk)}
+.songg .bh.lp{background:#4cc3ff2e;color:var(--ink)}
 .tn{display:flex;align-items:center;color:var(--mut);font-size:13px;padding-inline-end:6px;white-space:nowrap}
 .sc{min-height:46px;padding:2px 4px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#1f2333}
 .sc.full{background:var(--pc);border-color:var(--pc);color:#10121a;font-weight:600}
@@ -361,6 +362,7 @@ rollCh:'Canal',rollClear:'Borrar notas',octUp:'Subir octava',octDn:'Bajar octava
 rollHint:'Dibujar: toca la cuadrícula para crear una nota o un acorde y arrastra para alargarlo; toca una nota para borrarla. Seleccionar: toca notas o arrastra un recuadro para elegir varias, muévelas juntas, cópialas, transpónlas o cambia su intensidad. Con una escala elegida, las filas fuera de la escala se oscurecen y las notas nuevas se ajustan a ella.',
 songHint:'Elige un patrón arriba y toca las celdas para colocarlo. Toca un número de compás para empezar desde ahí. Cambia el modo a Canción para escuchar el arreglo.',addAuto:'+ Automatización',autoTarget:'Parámetro',autoDel:'Borrar automatización',autoEmpty:'Toca para añadir puntos; arrástralos; toca un punto para borrarlo',au_vol:'Volumen',au_pan:'Paneo',au_rev:'Envío reverb',au_dly:'Envío delay',au_ffreq:'Filtro: frecuencia',scFrom:'Sidechain desde',scNone:'Ninguno',scAmt:'Bombeo',scRel:'Recuperación',limiter:'Limitador',ceil:'Techo (dB)',target:'Volumen al exportar',tg0:'Sin normalizar',tg9:'−9 LUFS (club, muy fuerte)',tg14:'−14 LUFS (Spotify, YouTube)',tg16:'−16 LUFS (Apple Music)',lufsHint:'Dale play para medir el volumen',lufsS:'Últimos 3 s',mastering:'Masterizando…',peak:'pico',psTitle:'Tono y tempo',psSemi:'Tono (semitonos)',psSpeed:'Velocidad',origBpm:'BPM original del audio',origBpmPh:'Escribe el BPM original',fitTempo:'Ajustar al tempo',psApply:'Aplicar tono y tempo',psHint:'Cambia el tono sin cambiar la velocidad, o la velocidad sin cambiar el tono. Si conoces el BPM del audio, escríbelo y toca Ajustar al tempo para que encaje con tu canción.',psWork:'Procesando tono y tempo…',psDone:'Tono y tempo aplicados',
 rDraw:'Dibujar',rSelect:'Seleccionar',chord:'Acorde',ch_one:'Nota sola',ch_tri:'Tríada',ch_min:'Menor',ch_sev:'Séptima',ch_sus4:'Sus4',ch_power:'Quinta (power)',ch_oct:'Octava',scaleR:'Escala',sc_none:'Sin escala',sc_dorian:'Dórica',sc_harmmin:'Menor armónica',sc_phryg:'Frigia',sc_blues:'Blues',vel:'Intensidad',rAll:'Todo',rCopy:'Copiar',rPaste:'Pegar',rDup:'Duplicar',rDel:'Borrar selección',rUp:'Subir un semitono',rDn:'Bajar un semitono',rOctU:'Subir una octava',rOctD:'Bajar una octava',prog:'Progresión',progIns:'Insertar acordes',pr_pop:'Pop (I–V–vi–IV)',pr_sad:'Emotiva (vi–IV–I–V)',pr_epic:'Épica (i–VI–III–VII)',pr_jazz:'Jazz (ii–V–I)',pr_andal:'Andaluza (i–VII–VI–V)',pr_canon:'Canon (8 acordes)',progDone:'Acordes insertados en este patrón (puedes deshacer)',progNeedSynth:'Elige un canal de sintetizador o sampler',rCopied:'Notas copiadas:',rNoNotes:'No hay notas',rNoClip:'Primero copia notas',rNoRoom:'Ya no cabe más en este patrón',rSelFirst:'Primero selecciona notas',filtType:'Tipo de filtro',ft_lowpass:'Pasa bajos',ft_highpass:'Pasa altos',ft_bandpass:'Pasa banda',subOsc:'Sub oscilador',noiseLvl:'Ruido',unison:'Voces extra',pDrop:'Caída de tono',lfoDest:'LFO',ld_off:'Apagado',ld_pitch:'Vibrato (tono)',ld_filter:'Filtro (wobble)',ld_amp:'Trémolo (volumen)',lfoRate:'Velocidad LFO',lfoAmt:'Cantidad LFO',p_supersaw:'Supersaw',p_reese:'Bajo Reese',p_bass808:'Bajo 808',p_acid:'Acid',p_wobble:'Wobble',p_brass:'Metales',p_strings:'Cuerdas',p_organ:'Órgano',p_chip:'Chiptune',d_crash:'Platillo',d_shaker:'Shaker',d_snap:'Chasquido',kit:'Kit',kit_classic:'Clásico',kit_808:'808',kit_trap:'Trap',kit_lofi:'Lo-fi',kit_acoustic:'Acústico',kit_electro:'Electro',kitAll:'Usar este kit en toda la batería',kitDone:'Kit aplicado a toda la batería',arpTitle:'Arpegiador',arpOn:'Activar',arpMode:'Modo',am_up:'Subiendo',am_down:'Bajando',am_updown:'Sube y baja',am_random:'Aleatorio',am_chord:'Acorde rítmico',arpRate:'Ritmo',arpOct:'Octavas',arpGate:'Duración',arpHint:'Dibuja acordes largos en el piano roll y el arpegiador los toca nota por nota al ritmo de la canción.',chopTitle:'Chop: trocear el sample',chopN:'Trozos',chopMode:'Cortar',chopHits:'En cada golpe',chopEven:'Partes iguales',chopBtn:'Trocear',chopPat:'Crear patrón con los trozos',chopOff:'Quitar trozos',chopHint:'Cada trozo queda en una tecla: el 1 en C4, el 2 en C#4, y así. Toca los pads para escucharlos y reordénalos en el piano roll.',chopDone:'Sample troceado en',chopPatDone:'Patrón creado con los trozos',
+loopRec:'Grabación en loop',loopOff:'Apagada',bar1:'compás',barsN:'compases',loopHint:'En loop se repiten los compases {a} a {b} (toca un número de compás arriba para mover el inicio) y cada vuelta queda como una toma.',loopHint1:'En loop se repite el compás {a} (toca un número de compás arriba para moverlo) y cada vuelta queda como una toma.',loopPass:'Vuelta',loopSaving:'Guardando las vueltas como tomas…',loopDone:'{n} tomas guardadas: elige la mejor con los botones de Toma',
 takes:'Tomas',takeN:'Toma',takeDel:'Borrar esta toma',takesHint:'Cada vez que grabas desde el mismo punto se guarda una toma nueva. Para juntar partes de varias tomas, divide el clip y elige una toma distinta en cada trozo.',takeAdded:'Toma nueva guardada:',countIn:'Cuenta atrás',ci0:'Sin cuenta atrás',ci1:'1 compás',ci2:'2 compases',vStyle:'Estilo de voz',vsPick:'Elegir estilo…',vs_pop:'Pop brillante',vs_radio:'Radio',vs_phone:'Teléfono',vs_wide:'Doble ancho (chorus)',vs_lofi:'Lo-fi',vs_hall:'Sala grande',vs_dry:'Sin efectos',styleDone:'Estilo aplicado: ',harmTitle:'Armonías y doblaje',harmBtn:'Crear pista',harmHint:'Crea una pista nueva a partir de esta voz, afinada a la tonalidad. El doblaje simula que grabaste la misma voz dos veces.',harmWork:'Creando armonía…',harmDone:'Pista de armonía creada',key:'Tonalidad',keyAuto:'Automática',scale:'Escala',sc_chromatic:'Cromática',sc_major:'Mayor',sc_minor:'Menor',sc_pentmin:'Pentatónica menor',sc_pentmaj:'Pentatónica mayor',tamt:'Afinación automática','h_third+':'Tercera arriba','h_third-':'Tercera abajo','h_fifth+':'Quinta arriba','h_oct+':'Octava arriba','h_oct-':'Octava abajo',h_double:'Doblaje',tspd:'Naturalidad',des:'De-esser (eses)',procHint:'Procesar voz parte siempre de la grabación original: quita ruido, aclara, afina y suaviza las eses. Pon un control en 0 para saltarte ese paso. Naturalidad en 0 da el efecto robótico.',keyFound:'Tonalidad detectada: ',
 track:'Pista',addBars:'Añadir 8 compases',
 addTrack:'+ Pista de audio',audioTrack:'Audio',zIn:'Acercar',zOut:'Alejar',audioHint:'Pistas de audio: graba tu voz o arrastra archivos de audio aquí. Mueve los clips arrastrándolos, recorta desde los bordes y tócalos para ver sus opciones. Suenan en modo Canción.',
@@ -402,6 +404,7 @@ rollCh:'Channel',rollClear:'Clear notes',octUp:'Octave up',octDn:'Octave down',
 rollHint:'Draw: tap the grid to create a note or chord and drag to lengthen it; tap a note to delete it. Select: tap notes or drag a box to pick several, move them together, copy, transpose or change their velocity. With a scale chosen, rows outside it are darkened and new notes snap to it.',
 songHint:'Pick a pattern above and tap cells to place it. Tap a bar number to start from there. Switch the mode to Song to hear the arrangement.',addAuto:'+ Automation',autoTarget:'Parameter',autoDel:'Delete automation',autoEmpty:'Tap to add points; drag them; tap a point to delete it',au_vol:'Volume',au_pan:'Pan',au_rev:'Reverb send',au_dly:'Delay send',au_ffreq:'Filter: frequency',scFrom:'Sidechain from',scNone:'None',scAmt:'Pump',scRel:'Recovery',limiter:'Limiter',ceil:'Ceiling (dB)',target:'Export loudness',tg0:'No normalization',tg9:'−9 LUFS (club, very loud)',tg14:'−14 LUFS (Spotify, YouTube)',tg16:'−16 LUFS (Apple Music)',lufsHint:'Press play to measure loudness',lufsS:'Last 3 s',mastering:'Mastering…',peak:'peak',psTitle:'Pitch and tempo',psSemi:'Pitch (semitones)',psSpeed:'Speed',origBpm:'Audio’s original BPM',origBpmPh:'Type the original BPM',fitTempo:'Fit to tempo',psApply:'Apply pitch and tempo',psHint:'Change pitch without changing speed, or speed without changing pitch. If you know the audio’s BPM, type it and tap Fit to tempo so it matches your song.',psWork:'Processing pitch and tempo…',psDone:'Pitch and tempo applied',
 rDraw:'Draw',rSelect:'Select',chord:'Chord',ch_one:'Single note',ch_tri:'Triad',ch_min:'Minor',ch_sev:'Seventh',ch_sus4:'Sus4',ch_power:'Power chord',ch_oct:'Octave',scaleR:'Scale',sc_none:'No scale',sc_dorian:'Dorian',sc_harmmin:'Harmonic minor',sc_phryg:'Phrygian',sc_blues:'Blues',vel:'Velocity',rAll:'All',rCopy:'Copy',rPaste:'Paste',rDup:'Duplicate',rDel:'Delete selection',rUp:'Up a semitone',rDn:'Down a semitone',rOctU:'Up an octave',rOctD:'Down an octave',prog:'Progression',progIns:'Insert chords',pr_pop:'Pop (I–V–vi–IV)',pr_sad:'Emotional (vi–IV–I–V)',pr_epic:'Epic (i–VI–III–VII)',pr_jazz:'Jazz (ii–V–I)',pr_andal:'Andalusian (i–VII–VI–V)',pr_canon:'Canon (8 chords)',progDone:'Chords inserted in this pattern (you can undo)',progNeedSynth:'Pick a synth or sampler channel',rCopied:'Notes copied:',rNoNotes:'No notes',rNoClip:'Copy some notes first',rNoRoom:'No more room in this pattern',rSelFirst:'Select notes first',filtType:'Filter type',ft_lowpass:'Low-pass',ft_highpass:'High-pass',ft_bandpass:'Band-pass',subOsc:'Sub oscillator',noiseLvl:'Noise',unison:'Extra voices',pDrop:'Pitch drop',lfoDest:'LFO',ld_off:'Off',ld_pitch:'Vibrato (pitch)',ld_filter:'Filter (wobble)',ld_amp:'Tremolo (volume)',lfoRate:'LFO rate',lfoAmt:'LFO amount',p_supersaw:'Supersaw',p_reese:'Reese bass',p_bass808:'808 bass',p_acid:'Acid',p_wobble:'Wobble',p_brass:'Brass',p_strings:'Strings',p_organ:'Organ',p_chip:'Chiptune',d_crash:'Crash',d_shaker:'Shaker',d_snap:'Snap',kit:'Kit',kit_classic:'Classic',kit_808:'808',kit_trap:'Trap',kit_lofi:'Lo-fi',kit_acoustic:'Acoustic',kit_electro:'Electro',kitAll:'Use this kit on all drums',kitDone:'Kit applied to all drums',arpTitle:'Arpeggiator',arpOn:'Enable',arpMode:'Mode',am_up:'Up',am_down:'Down',am_updown:'Up and down',am_random:'Random',am_chord:'Rhythmic chord',arpRate:'Rate',arpOct:'Octaves',arpGate:'Length',arpHint:'Draw long chords in the piano roll and the arpeggiator plays them note by note in time with the song.',chopTitle:'Chop: slice the sample',chopN:'Slices',chopMode:'Cut',chopHits:'At each hit',chopEven:'Equal parts',chopBtn:'Slice',chopPat:'Make a pattern from the slices',chopOff:'Remove slices',chopHint:'Each slice sits on a key: slice 1 on C4, slice 2 on C#4, and so on. Tap the pads to hear them and rearrange them in the piano roll.',chopDone:'Sample sliced into',chopPatDone:'Pattern made from the slices',
+loopRec:'Loop recording',loopOff:'Off',bar1:'bar',barsN:'bars',loopHint:'In loop mode bars {a} to {b} repeat (tap a bar number above to move the start) and each pass is kept as a take.',loopHint1:'In loop mode bar {a} repeats (tap a bar number above to move it) and each pass is kept as a take.',loopPass:'Pass',loopSaving:'Saving the passes as takes…',loopDone:'{n} takes saved: pick the best one with the Take buttons',
 takes:'Takes',takeN:'Take',takeDel:'Delete this take',takesHint:'Each time you record from the same point, a new take is kept. To combine parts of several takes, split the clip and pick a different take in each piece.',takeAdded:'New take saved:',countIn:'Count-in',ci0:'No count-in',ci1:'1 bar',ci2:'2 bars',vStyle:'Vocal style',vsPick:'Choose a style…',vs_pop:'Bright pop',vs_radio:'Radio',vs_phone:'Phone',vs_wide:'Wide double (chorus)',vs_lofi:'Lo-fi',vs_hall:'Big hall',vs_dry:'No effects',styleDone:'Style applied: ',harmTitle:'Harmonies and doubling',harmBtn:'Create track',harmHint:'Creates a new track from this vocal, tuned to the key. Doubling simulates recording the same vocal twice.',harmWork:'Creating harmony…',harmDone:'Harmony track created',
 key:'Key',keyAuto:'Automatic',scale:'Scale',sc_chromatic:'Chromatic',sc_major:'Major',sc_minor:'Minor',sc_pentmin:'Minor pentatonic',sc_pentmaj:'Major pentatonic',tamt:'Auto-tune','h_third+':'Third above','h_third-':'Third below','h_fifth+':'Fifth above','h_oct+':'Octave above','h_oct-':'Octave below',h_double:'Double',tspd:'Naturalness',des:'De-esser',procHint:'Process vocals always starts from the original recording: removes noise, adds clarity, tunes and softens the S sounds. Set a control to 0 to skip that step. Naturalness at 0 gives the robotic effect.',keyFound:'Detected key: ',
 track:'Track',addBars:'Add 8 bars',
@@ -432,7 +435,7 @@ tour7t:'Mixer',tour7b:'Volume, pan, reverb and delay per channel, with meters. U
 tour8t:'Project',tour8b:'Keep several songs in My projects, export to MP3 or WAV, and download or import projects. Everything saves itself in this browser.',
 tour9t:'Preferences',tour9b:'Switch the language between Spanish and English. You can replay this tutorial any time with the question-mark button.'}
 };
-let prefs=Object.assign({countIn:1,lang:/^es/i.test(navigator.language||'es')?'es':'en',oct:4,always:false,metroVol:.6},LS.get('onda.prefs',{}));
+let prefs=Object.assign({countIn:1,loopBars:0,lang:/^es/i.test(navigator.language||'es')?'es':'en',oct:4,always:false,metroVol:.6},LS.get('onda.prefs',{}));
 const t=k=>(I18N[prefs.lang]||I18N.es)[k]??I18N.es[k]??k;
 const savePrefs=()=>LS.set('onda.prefs',prefs);
 
@@ -923,6 +926,7 @@ function applyLive(){if(!LQ.size)return;LQ.forEach(id=>{const i=S.live.indexOf(i
 function loopLen(){if(SEQ.noLoop)return 1/0;return S.mode==='song'?Math.max(1,songLen())*16:S.mode==='pattern'?curPat().len:1/0}
 function tick(){
  while(SEQ.next<AC.currentTime+.12){
+  if(SEQ.loopB&&SEQ.g>=SEQ.loopB){SEQ.g=SEQ.loopA;E.stopClips(SEQ.next);resumeClips(SEQ.g,SEQ.next);SEQ.pass=(SEQ.pass||1)+1;const n=SEQ.pass,w=(SEQ.next-AC.currentTime)*1000;SEQ.cd.push(setTimeout(()=>toast(t('loopPass')+' '+n),Math.max(0,w)))}
   if(SEQ.g>=loopLen()){SEQ.g=0;E.stopClips(SEQ.next)}
   if(S.mode==='live'&&SEQ.g%16===0)applyLive();
   scheduleStep(E,playList(SEQ.g),SEQ.g,SEQ.next,true);
@@ -939,11 +943,12 @@ function start(){
  for(let i=0;i<pre;i+=4)E.click(t00+i*sd0,i%16===0);
  SEQ.cd=[];if(pre){const beats=pre/4;for(let i=0;i<beats;i++)SEQ.cd.push(setTimeout(()=>toast(String(beats-i),true),(t00-AC.currentTime+i*4*sd0)*1000));SEQ.cd.push(setTimeout(()=>toast(t('recording')),(t00-AC.currentTime+pre*sd0)*1000))}
  Object.assign(SEQ,{playing:true,g:startG(),next:t00+pre*sd0,t0:t00+pre*sd0,queue:[],now:null});
- if(S.mode==='song'){const g0=SEQ.g,sd=stepDur();for(const tr of S.tracks)for(const cl of tr.clips){const t0=cl.st*sd+(cl.nudge||0);if(t0<g0*sd&&t0+cl.dur>g0*sd)E.clip(tr,cl,SEQ.next,g0*sd-t0)}}
+ if(S.mode==='song')resumeClips(SEQ.g,SEQ.next);
  SEQ.timer=setInterval(tick,25);tick();updTransport();
 }
+function resumeClips(g0,at){const sd=stepDur();for(const tr of S.tracks)for(const cl of tr.clips){const t0=cl.st*sd+(cl.nudge||0);if(t0<g0*sd&&t0+cl.dur>g0*sd)E.clip(tr,cl,at,g0*sd-t0)}}
 function autoAt(a,g){const p=a.pts;if(!p.length)return 0;if(g<=p[0].s)return p[0].v;for(let i=1;i<p.length;i++)if(g<=p[i].s){const A=p[i-1],B=p[i];return B.s===A.s?B.v:A.v+(B.v-A.v)*(g-A.s)/(B.s-A.s)}return p[p.length-1].v}
-function stop(){if(E){E.stopClips();if(S.auto&&S.auto.length)E.resetAuto()}(SEQ.cd||[]).forEach(clearTimeout);SEQ.cd=[];SEQ.noLoop=false;SEQ.playing=false;clearInterval(SEQ.timer);SEQ.queue=[];SEQ.now=null;updTransport();clearHL();liveDirty=true}
+function stop(){if(E){E.stopClips();if(S.auto&&S.auto.length)E.resetAuto()}(SEQ.cd||[]).forEach(clearTimeout);SEQ.cd=[];SEQ.noLoop=false;SEQ.loopA=SEQ.loopB=0;SEQ.pass=0;SEQ.playing=false;clearInterval(SEQ.timer);SEQ.queue=[];SEQ.now=null;updTransport();clearHL();liveDirty=true}
 const toggle=()=>SEQ.playing?stop():start();
 
 /* ---------- Teclado y MIDI ---------- */
@@ -1077,7 +1082,7 @@ function drawClip(cv,cl,color){
 function renderSong(){
  const bars=S.bars,cols=`grid-template-columns:auto repeat(${bars},${bw()}px)`,start=S.songStart||0,sp=stepPx(),sd=stepDur();
  $('chips').innerHTML=S.patterns.map(p=>`<button class="chip${p.id===S.cur?' on':''}" data-p="${p.id}" style="--pc:${patColor(p)}">${esc(p.name)}</button>`).join('');
- let h=`<div></div>`+Array.from({length:bars},(_,b)=>`<button class="bh${b===start?' start':''}" data-b="${b}">${b+1}</button>`).join('');
+ let h=`<div></div>`+Array.from({length:bars},(_,b)=>`<button class="bh${b===start?' start':''}${prefs.loopBars&&b>=start&&b<start+prefs.loopBars?' lp':''}" data-b="${b}">${b+1}</button>`).join('');
  S.song.forEach((row,r)=>{h+=`<div class="tn">${t('track')} ${r+1}</div>`;
   for(let b=0;b<bars;){const p=pat(row[b]);
    if(p){let k=1;while(k<nb(p)&&b+k<bars&&!row[b+k])k++;
@@ -1122,8 +1127,9 @@ function renderClipPanel(){
   <div class="bar" style="margin:10px 0 0"><button id="trRec" class="${isRec?'prim':''}">${isRec?t('micStop'):t('recHere')}</button><output id="micT" class="pos"></output>
   <button id="trLoad">${t('loadAudio')}</button><input id="trFile" type="file" accept="audio/*" hidden><button id="trFx">${t('fxBtn')}${tr.fx.length?' · '+tr.fx.length:''}</button><button id="trDel">${t('delTrack')}</button></div>
   <div class="ctrls" style="margin-top:10px"><label class="kn"><span>${t('countIn')}</span><select id="trCount">${[0,1,2].map(v=>`<option value="${v}"${(+prefs.countIn||0)===v?' selected':''}>${t('ci'+v)}</option>`).join('')}</select></label>
+  <label class="kn"><span>${t('loopRec')}</span><select id="trLoop"${isRec?' disabled':''}>${[0,1,2,4,8].map(v=>`<option value="${v}"${(+prefs.loopBars||0)===v?' selected':''}>${v?v+' '+t(v>1?'barsN':'bar1'):t('loopOff')}</option>`).join('')}</select></label>
   <label class="kn"><span>${t('vStyle')}</span><select id="trStyle"><option value="">${t('vsPick')}</option>${Object.keys(VSTYLES).map(k=>`<option value="${k}">${t('vs_'+k)}</option>`).join('')}</select></label></div>
-  <p class="hint" style="margin:8px 0 0">${t('recHint')}</p>`;
+  <p class="hint" style="margin:8px 0 0">${t('recHint')}${prefs.loopBars?' '+(prefs.loopBars>1?t('loopHint').replace('{a}',(S.songStart||0)+1).replace('{b}',(S.songStart||0)+prefs.loopBars):t('loopHint1').replace('{a}',(S.songStart||0)+1)):''}</p>`;
  if(cl){const id='clip:'+tr.id+':'+cl.id,mx=Math.max(.05,Math.round(cl.dur/2*100)/100);
   h+=`<div class="voice"><h3>${t('clipTitle')} · ${esc(cl.name||'')}</h3><div class="ctrls">
    ${kn(id,'gain','gain',0,2,.01,cl.gain??1)}${kn(id,'fadeIn','fi',0,mx,.01,Math.min(cl.fi||0,mx))}${kn(id,'fadeOut','fo',0,mx,.01,Math.min(cl.fo||0,mx))}${kn(id,'nudge','nudge',-.25,.25,.005,cl.nudge||0)}</div>
@@ -1607,6 +1613,7 @@ $('song').addEventListener('pointerup',endClipDrag);$('song').addEventListener('
 $('clipPanel').addEventListener('change',e=>{const tr=trById(selT);if(!tr)return;const el=e.target;
  if(el.id==='trName'){const v=el.value.trim()||tr.name;mut(()=>tr.name=v.slice(0,24))}
  else if(el.id==='trCount'){prefs.countIn=+el.value;savePrefs()}
+ else if(el.id==='trLoop'){prefs.loopBars=+el.value;savePrefs();renderSong()}
  else if(el.id==='trStyle'){const k=el.value;if(k)mut(()=>{applyStyle(tr,k)});toast(t('styleDone')+t('vs_'+k))}
  else if(el.dataset.vk){const o=target(el.dataset.ch);if(o){const v=el.dataset.vk==='tk'?+el.value:el.value;mut(()=>o[el.dataset.vk]=v)}}
  else if(el.id==='trFile'){const f=el.files[0];el.value='';if(f)addAudioClip(tr,f,startG(),0)}});
@@ -1694,18 +1701,34 @@ async function cleanClip(tr,cl){
 async function restoreClip(tr,cl){const k=cl.skOrig;if(!k)return;
  if(!BUF[k]){try{const r=await IDB.get(k);BUF[k]=await decode(r.data)}catch(e){toast(t('sampleMissing'));return}}
  mut(()=>{const sp=cl.sp||1;cl.sk=k;delete cl.skOrig;cl.off=(cl.off||0)*sp;cl.dur=Math.min(cl.dur*sp,BUF[k].duration-cl.off);delete cl.sp;delete cl.ps;delete cl.spT;delete cl.psT;delete cl.vproc;cl.name=(cl.name||'').replace(/ \(.*\)$/,'')})}
+async function loopTakes(tr,f,st,off,pd){
+ let buf;try{buf=await decode(await f.arrayBuffer())}catch(e){return false}
+ const avail=buf.duration-off,full=Math.floor(avail/pd+1e-6),n=full+(avail-full*pd>=pd*.5?1:0);if(n<2)return false;
+ toast(t('loopSaving'),true);await idle();
+ const sr=buf.sampleRate,ch=buf.numberOfChannels,takes=[];
+ for(let i=0;i<n;i++){const a=Math.round((off+i*pd)*sr),b=Math.min(buf.length,Math.round((off+(i+1)*pd)*sr));if(b-a<sr*.05)break;
+  const out=new AudioBuffer({length:b-a,numberOfChannels:ch,sampleRate:sr});for(let c=0;c<ch;c++)out.getChannelData(c).set(buf.getChannelData(c).subarray(a,b));
+  const sk=nid();BUF[sk]=out;try{await IDB.put(sk,{name:t('takeN')+' '+(i+1),data:encodeWav(out)})}catch(e){}takes.push({sk,dur:out.duration})}
+ const x=trById(tr.id);if(!x||takes.length<2)return false;const last=takes.length-1-(takes[takes.length-1].dur<pd*.95&&takes.length>1?1:0);
+ mut(()=>{let cl=x.clips.find(c=>c.st===st&&c.takes);const base=cl?cl.takes.length:0;
+  if(!cl){cl={id:nid(),sk:takes[0].sk,name:t('takeN')+' 1',st,off:0,dur:pd,gain:1,fi:0,fo:0,nudge:0,takes:[],tk:0};x.clips.push(cl)}else syncTake(cl);
+  takes.forEach((q,i)=>cl.takes.push({sk:q.sk,name:t('takeN')+' '+(base+i+1),base:0}));useTake(cl,base+last);cl.off=0;cl.dur=Math.min(pd,BUF[cl.sk].duration);fitBars();selT=x.id;selC=cl.id});
+ toast(t('loopDone').replace('{n}',takes.length));return true}
 async function micTrack(tr){
  if(recM){recM.mr.stop();return}
  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:false}})}catch(e){toast(t('micNo'));return}
- ensureAudio();const mr=new MediaRecorder(stream),parts=[],st=Math.min(S.songStart||0,256)*16;
+ ensureAudio();const mr=new MediaRecorder(stream),parts=[],st=Math.min(S.songStart||0,256)*16,lb=+prefs.loopBars||0,passDur=lb*16*stepDur();
  mr.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
  mr.onstart=()=>{const w0=performance.now();if(SEQ.playing)stop();S.mode='song';renderTop();
   SEQ.noLoop=true;SEQ.pre=(+prefs.countIn||0)*16;start();
+  if(lb){SEQ.loopA=st;SEQ.loopB=st+lb*16;SEQ.pass=1}
   if(recM)recM.off=(performance.now()-w0)/1000+(SEQ.t0-AC.currentTime)+(AC.outputLatency||AC.baseLatency||0)+(AC.baseLatency||.01)};
  mr.onstop=async()=>{stream.getTracks().forEach(x=>x.stop());clearInterval(recM.timer);const off=recM.off||0;recM=null;stop();renderClipPanel();
   const type=mr.mimeType||'audio/webm',ext=/mp4|aac/.test(type)?'m4a':/ogg/.test(type)?'ogg':'webm';
   const d=new Date(),stamp=[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join('');
-  await addAudioClip(tr,new File(parts,`${t('voiceTake')}-${stamp}.${ext}`,{type}),st,off,true)};
+  const file=new File(parts,`${t('voiceTake')}-${stamp}.${ext}`,{type});
+  if(lb&&await loopTakes(tr,file,st,off,passDur))return;
+  await addAudioClip(tr,file,st,off,true)};
  recM={mr,tr:tr.id,t0:Date.now(),timer:setInterval(()=>{const el=$('micT');if(el&&recM)el.textContent=((Date.now()-recM.t0)/1000).toFixed(1)+' s'},100)};
  mr.start();renderClipPanel();toast(t('recording'));
 }
