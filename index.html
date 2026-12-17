@@ -82,6 +82,13 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
 .kn output{color:var(--ink);font-variant-numeric:tabular-nums}
 .full{grid-column:1/-1}
 .voice{border-top:1px solid var(--ln);padding-top:14px;margin-top:6px}
+.plist{display:grid;gap:8px;max-height:55vh;overflow:auto}
+.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2)}
+.prow.cur{border-color:var(--ac)}
+.pinfo{display:grid;flex:1 1 160px}.pinfo b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pinfo small{color:var(--mut)}
+.pact{display:flex;gap:6px;flex-wrap:wrap}.pact input{width:170px}
+.danger{background:#d92d20;border-color:#d92d20;color:#fff}
+.pname{min-height:32px;padding:0 10px;font:500 13px Inter,sans-serif;color:var(--mut);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .swatches{display:flex;gap:6px;flex-wrap:wrap}
 .swatches button{width:28px;min-height:28px;height:28px;padding:0;border-radius:50%;background:var(--c)}
 .swatches button.on{outline:2px solid var(--ink);outline-offset:2px}
@@ -140,7 +147,7 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
 </head>
 <body>
 <header>
-  <div class="brand" id="brand"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12c4 0 4-9 8-9s4 18 8 18 4-14 8-14 4 9 8 9 3-2 4-3"/></svg><b>Onda Studio</b></div>
+  <div class="brand" id="brand"><svg class="logo" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12c4 0 4-9 8-9s4 18 8 18 4-14 8-14 4 9 8 9 3-2 4-3"/></svg><b>Onda Studio</b><button id="projName" class="pname" data-it="myProjects"></button></div>
   <div class="tr" id="transport">
     <button id="play" class="pb" data-it="play"><svg viewBox="0 0 24 24"><path id="playIco" d="M7 4l13 8-13 8z"/></svg></button>
     <button id="stop" class="ib" data-it="stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
@@ -223,9 +230,11 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
 </main>
 
 <div class="pop" id="menu" hidden>
+  <button id="mProjects" data-i="pList"></button>
   <button id="mNew" data-i="pNew"></button>
   <button id="mDemo" data-i="pDemo"></button>
   <button id="mMp3" data-i="pMp3"></button>
+  <button id="mWav" data-i="pWav"></button>
   <button id="mJson" data-i="pJson"></button>
   <button id="mCopy" data-i="pCopy"></button>
   <button id="mImport" data-i="pImport"></button>
@@ -233,6 +242,14 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
   <p data-i="pAuto"></p>
 </div>
 
+<div class="modal" id="projDlg" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="projT" style="width:min(580px,100%)">
+    <h2 id="projT" data-i="myProjects"></h2>
+    <div class="bar" style="margin:0"><button id="pjNew" class="prim" data-i="pNew"></button><button id="pjDemo" data-i="pDemo"></button><button id="pjImport" data-i="pImport"></button></div>
+    <div class="plist" id="projList"></div>
+    <div class="bar" style="margin:0"><button id="projClose" data-i="close" style="margin-inline-start:auto"></button></div>
+  </div>
+</div>
 <div class="modal" id="prefsDlg" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="prefT">
     <h2 id="prefT" data-i="prefTitle"></h2>
@@ -281,8 +298,9 @@ dt25:'1/16',dt50:'1/8',dt75:'1/8 con puntillo',dt100:'1/4',
 pNew:'Proyecto nuevo',pDemo:'Cargar demo',pMp3:'Exportar a MP3',pJson:'Descargar proyecto con samples (.json)',pCopy:'Copiar proyecto (sin samples)',pImport:'Importar proyecto (.json)',pAuto:'El proyecto y sus samples se guardan solos en este navegador.',
 sampleSaved:'Sample cargado y guardado',sampleNoStore:'Sample cargado, pero este navegador no permite guardarlo',sampleMissing:'Sample no encontrado: vuelve a cargarlo.',loading:'Cargando sample…',dropHint:'Arrastra archivos de audio a la app para crear canales de sampler.',
 chVoice:'Voz',voiceTitle:'Voz: grabar y limpiar',micRec:'Grabar voz',micStop:'Detener grabación',micBeat:'Con la base sonando',micHint:'Si grabas con la base sonando, usa auriculares para que el micrófono no capte la música. Después pulsa Limpiar voz.',micNo:'El micrófono no está disponible en esta vista. Graba con otra app y arrastra el archivo aquí, o usa la app instalada.',nr:'Reducción de ruido',clar:'Claridad de voz',cleanBtn:'Limpiar voz',origBtn:'Restaurar original',cleaning:'Limpiando voz…',cleaned:'Voz limpia lista',voiceTake:'toma',needSample:'Primero graba o carga un audio',cleanTag:'limpia',
+myProjects:'Mis proyectos',pList:'Mis proyectos…',untitled:'Sin título',current:'Abierto',open:'Abrir',rename:'Renombrar',saveName:'Guardar',confirmDel:'¿Borrar? Toca otra vez',newProjName:'Proyecto',myProject:'Mi proyecto',copySuffix:'copia',pWav:'Exportar a WAV (24 bits)',wavNA:'WAV no está disponible en esta vista: usa MP3 o abre la app en ram78ram.github.io/onda-studio',delDone:'Proyecto borrado',openDone:'Abierto: ',
 patLen:'Longitud',barW:'compás',barsW:'compases',patDouble:'Repetir ×2',page:'Compás',
-rendering:'Renderizando audio…',encoding:'Codificando MP3…',saved:'Archivo guardado',dlNA:'La descarga no está disponible en esta vista.',declined:'Descarga cancelada',copied:'Proyecto copiado al portapapeles',copyFail:'No se pudo copiar',imported:'Proyecto importado',badFile:'Archivo no válido',newDone:'Proyecto nuevo. Puedes deshacer con la flecha.',demoDone:'Demo cargada',sampleOk:'Sample cargado',sampleBad:'No se pudo leer ese audio',libFail:'No se pudo cargar el codificador MP3',emptySong:'La canción está vacía: coloca patrones en la pestaña Canción.',octIs:'Octava del teclado: ',
+rendering:'Renderizando audio…',encoding:'Codificando MP3…',saved:'Archivo guardado',dlNA:'La descarga no está disponible en esta vista.',declined:'Descarga cancelada',copied:'Proyecto copiado al portapapeles',copyFail:'No se pudo copiar',imported:'Proyecto importado',badFile:'Archivo no válido',newDone:'Proyecto nuevo creado. Los anteriores siguen en Mis proyectos.',demoDone:'Demo cargada',sampleOk:'Sample cargado',sampleBad:'No se pudo leer ese audio',libFail:'No se pudo cargar el codificador MP3',emptySong:'La canción está vacía: coloca patrones en la pestaña Canción.',octIs:'Octava del teclado: ',
 prefTitle:'Preferencias',lang:'Idioma',kbOct:'Octava del teclado',metroVol:'Volumen del metrónomo',showTour:'Mostrar el tutorial cada vez que abra la app',midiConnect:'Conectar teclado MIDI',midiOk:'MIDI conectado: ',midiNone:'MIDI activo, sin dispositivos',midiNo:'MIDI no disponible aquí',close:'Cerrar',
 next:'Siguiente',prev:'Anterior',skip:'Saltar',done:'Empezar',stepOf:'Paso {a} de {b}',
 tour1t:'Bienvenido a Onda Studio',tour1b:'Un estudio para hacer música en el navegador. Ya hay una canción de ejemplo cargada; pulsa reproducir cuando quieras. Este recorrido dura un minuto.',
@@ -292,7 +310,7 @@ tour4t:'Instrumento',tour4b:'Aquí cambias el sonido del canal elegido: batería
 tour5t:'Piano roll',tour5b:'Escribe melodías y acordes nota a nota. Si un canal tiene notas aquí, sus notas mandan sobre los pasos del rack.',
 tour6t:'Patrón, Canción y Live',tour6b:'Patrón repite el patrón actual. Canción toca el arreglo de la pestaña Canción. Live lanza patrones en directo, sincronizados al compás.',
 tour7t:'Mezclador',tour7b:'Volumen, paneo, reverb y delay por canal, con medidores. En el master tienes ecualizador de 3 bandas y compresor.',
-tour8t:'Proyecto',tour8b:'Exporta tu canción a MP3, descarga o importa el proyecto, o empieza uno nuevo. Todo se guarda solo en este navegador.',
+tour8t:'Proyecto',tour8b:'Guarda varias canciones en Mis proyectos, exporta a MP3 o WAV, y descarga o importa proyectos. Todo se guarda solo en este navegador.',
 tour9t:'Preferencias',tour9b:'Cambia el idioma entre español e inglés. Puedes volver a ver este tutorial cuando quieras con el botón de interrogación.'},
 en:{play:'Play / pause (Space)',stop:'Stop',rec:'Record keyboard notes',metro:'Metronome',bpm:'BPM',swing:'Swing',mPattern:'Pattern',mSong:'Song',mLive:'Live',undo:'Undo (Ctrl+Z)',redo:'Redo (Ctrl+Shift+Z)',project:'Project',help:'Show tutorial',prefs:'Preferences',
 tRack:'Rack',tRoll:'Piano roll',tSong:'Song',tLive:'Live',tMix:'Mixer',pattern:'Pattern',newPat:'New',clonePat:'Duplicate',clearPat:'Clear',delPat:'Delete',patName:'Pattern name',
@@ -312,8 +330,9 @@ dt25:'1/16',dt50:'1/8',dt75:'Dotted 1/8',dt100:'1/4',
 pNew:'New project',pDemo:'Load demo',pMp3:'Export to MP3',pJson:'Download project with samples (.json)',pCopy:'Copy project (no samples)',pImport:'Import project (.json)',pAuto:'The project and its samples save themselves in this browser.',
 sampleSaved:'Sample loaded and saved',sampleNoStore:'Sample loaded, but this browser won’t let it be saved',sampleMissing:'Sample not found: load it again.',loading:'Loading sample…',dropHint:'Drag audio files onto the app to create sampler channels.',
 chVoice:'Vocals',voiceTitle:'Vocals: record and clean up',micRec:'Record vocals',micStop:'Stop recording',micBeat:'With the beat playing',micHint:'If you record with the beat playing, wear headphones so the mic doesn’t pick up the music. Then press Clean up vocals.',micNo:'The microphone isn’t available in this view. Record with another app and drag the file here, or use the installed app.',nr:'Noise reduction',clar:'Vocal clarity',cleanBtn:'Clean up vocals',origBtn:'Restore original',cleaning:'Cleaning up vocals…',cleaned:'Clean vocals ready',voiceTake:'take',needSample:'Record or load audio first',cleanTag:'clean',
+myProjects:'My projects',pList:'My projects…',untitled:'Untitled',current:'Open',open:'Open',rename:'Rename',saveName:'Save',confirmDel:'Delete? Tap again',newProjName:'Project',myProject:'My project',copySuffix:'copy',pWav:'Export to WAV (24-bit)',wavNA:'WAV isn’t available in this view: use MP3 or open the app at ram78ram.github.io/onda-studio',delDone:'Project deleted',openDone:'Opened: ',
 patLen:'Length',barW:'bar',barsW:'bars',patDouble:'Repeat ×2',page:'Bar',
-rendering:'Rendering audio…',encoding:'Encoding MP3…',saved:'File saved',dlNA:'Downloads are not available in this view.',declined:'Download cancelled',copied:'Project copied to clipboard',copyFail:'Could not copy',imported:'Project imported',badFile:'Invalid file',newDone:'New project. You can undo with the arrow.',demoDone:'Demo loaded',sampleOk:'Sample loaded',sampleBad:'Could not read that audio',libFail:'Could not load the MP3 encoder',emptySong:'The song is empty: place patterns in the Song tab.',octIs:'Keyboard octave: ',
+rendering:'Rendering audio…',encoding:'Encoding MP3…',saved:'File saved',dlNA:'Downloads are not available in this view.',declined:'Download cancelled',copied:'Project copied to clipboard',copyFail:'Could not copy',imported:'Project imported',badFile:'Invalid file',newDone:'New project created. Your others are still in My projects.',demoDone:'Demo loaded',sampleOk:'Sample loaded',sampleBad:'Could not read that audio',libFail:'Could not load the MP3 encoder',emptySong:'The song is empty: place patterns in the Song tab.',octIs:'Keyboard octave: ',
 prefTitle:'Preferences',lang:'Language',kbOct:'Keyboard octave',metroVol:'Metronome volume',showTour:'Show the tutorial every time the app opens',midiConnect:'Connect MIDI keyboard',midiOk:'MIDI connected: ',midiNone:'MIDI on, no devices',midiNo:'MIDI not available here',close:'Close',
 next:'Next',prev:'Back',skip:'Skip',done:'Start',stepOf:'Step {a} of {b}',
 tour1t:'Welcome to Onda Studio',tour1b:'A studio for making music in the browser. A demo song is already loaded; press play whenever you like. This tour takes a minute.',
@@ -323,7 +342,7 @@ tour4t:'Instrument',tour4b:'Change the selected channel’s sound here: synthesi
 tour5t:'Piano roll',tour5b:'Write melodies and chords note by note. When a channel has notes here, they take over from its rack steps.',
 tour6t:'Pattern, Song and Live',tour6b:'Pattern loops the current pattern. Song plays the arrangement from the Song tab. Live launches patterns on the fly, in sync with the bar.',
 tour7t:'Mixer',tour7b:'Volume, pan, reverb and delay per channel, with meters. The master has a 3-band EQ and a compressor.',
-tour8t:'Project',tour8b:'Export your song to MP3, download or import the project, or start a new one. Everything saves itself in this browser.',
+tour8t:'Project',tour8b:'Keep several songs in My projects, export to MP3 or WAV, and download or import projects. Everything saves itself in this browser.',
 tour9t:'Preferences',tour9b:'Switch the language between Spanish and English. You can replay this tutorial any time with the question-mark button.'}
 };
 let prefs=Object.assign({lang:/^es/i.test(navigator.language||'es')?'es':'en',oct:4,always:false,metroVol:.6},LS.get('onda.prefs',{}));
@@ -389,7 +408,15 @@ const patColor=p=>COLORS[Math.max(0,S.patterns.indexOf(p))%COLORS.length];
 
 /* ---------- Guardado, deshacer ---------- */
 let saveT=0;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>LS.set('onda.project.v1',S),300)}
+const PJ={list:()=>LS.get('onda.projects',[]),setList:l=>LS.set('onda.projects',l),get:id=>LS.get('onda.proj.'+id,null),put:(id,v)=>LS.set('onda.proj.'+id,v),del:id=>{try{localStorage.removeItem('onda.proj.'+id)}catch(e){}}};
+let curId=LS.get('onda.current',null);
+function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,300)}
+function saveNow(){
+ clearTimeout(saveT);if(!curId||!S)return;PJ.put(curId,S);
+ const l=PJ.list(),e=l.find(x=>x.id===curId),now=Date.now();
+ if(e){e.name=S.name||'';e.t=now}else l.unshift({id:curId,name:S.name||'',t:now});
+ PJ.setList(l);LS.set('onda.current',curId);renderProjName();
+}
 let U=[],R=[],pending=null;
 const snap=()=>JSON.stringify(S);
 function push(){U.push(snap());if(U.length>80)U.shift();R=[]}
@@ -412,7 +439,7 @@ async function loadStoredSamples(gc){
  const need=[...new Set(S.channels.filter(c=>c.type==='sampler'&&c.sk&&!BUF[c.sk]).map(c=>c.sk))];
  await Promise.all(need.map(async k=>{try{const r=await IDB.get(k);if(!r)throw 0;BUF[k]=await decode(r.data)}catch(e){SMISS.add(k)}}));
  if(need.length)renderInst();
- if(gc){try{const used=new Set(S.channels.flatMap(c=>[c.sk,c.skOrig]).filter(Boolean));for(const k of await IDB.keys())if(!used.has(k))IDB.del(k)}catch(e){}}
+ if(gc){try{const used=new Set();for(const st of[S,...PJ.list().filter(x=>x.id!==curId).map(x=>PJ.get(x.id))])(st&&st.channels||[]).forEach(c=>{if(c.sk)used.add(c.sk);if(c.skOrig)used.add(c.skOrig)});for(const k of await IDB.keys())if(!used.has(k))IDB.del(k)}catch(e){}}
 }
 /* ---------- Limpieza de voz ---------- */
 function fft(re,im,inv){
@@ -628,7 +655,7 @@ function onMidi(ev){const[st,n,v]=ev.data,c=st&0xf0;if(c===0x90&&v>0)noteOn(n,'m
 addEventListener('keydown',e=>{
  const tg=e.target,typing=/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)&&!/^(range|checkbox)$/.test(tg.type);
  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){if(typing)return;e.preventDefault();e.shiftKey?redo():undo();return}
- if(e.key==='Escape'){closeMenu();$('prefsDlg').hidden=true;if(ti>=0)tour(-1);return}
+ if(e.key==='Escape'){closeMenu();$('prefsDlg').hidden=true;closeProjects();if(ti>=0)tour(-1);return}
  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle();return}
  if(e.repeat)return;const k=e.key.toLowerCase();
@@ -646,7 +673,7 @@ function applyLang(){
  document.querySelectorAll('[data-it]').forEach(e=>{e.title=t(e.dataset.it);e.setAttribute('aria-label',t(e.dataset.it))});
  renderAll();
 }
-function renderAll(){renderTop();renderPat();renderRack();renderInst();renderSong();renderLive();renderMix();rollSel();drawRoll()}
+function renderAll(){renderProjName();renderTop();renderPat();renderRack();renderInst();renderSong();renderLive();renderMix();rollSel();drawRoll()}
 function renderTop(){
  if(document.activeElement!==$('bpm'))$('bpm').value=S.bpm;
  $('swing').value=S.swing;$('metro').classList.toggle('on',S.metro);$('rec').classList.toggle('on',rec);
@@ -993,8 +1020,8 @@ $('stopAll').onclick=()=>{LQ=new Set(S.live);if(!SEQ.playing)applyLive();renderL
 const closeMenu=()=>$('menu').hidden=true;
 $('proj').onclick=e=>{e.stopPropagation();$('menu').hidden=!$('menu').hidden};
 addEventListener('click',e=>{if(!$('menu').hidden&&!e.target.closest('#menu'))closeMenu()});
-$('mNew').onclick=()=>{closeMenu();stop();mut(()=>S=blank(true));toast(t('newDone'))};
-$('mDemo').onclick=()=>{closeMenu();stop();mut(()=>S=demo());toast(t('demoDone'))};
+$('mNew').onclick=()=>{closeMenu();newProject(blank(true),t('newProjName')+' '+(PJ.list().length+1));toast(t('newDone'))};
+$('mDemo').onclick=()=>{closeMenu();newProject(demo(),'Demo');toast(t('demoDone'))};
 let dlP=null;const getDL=()=>dlP||(dlP=window.claude?.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(null));
 const isApp=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const blobB64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=()=>no(r.error);r.readAsDataURL(b)});
@@ -1004,18 +1031,18 @@ async function saveFile(name,data){
   await P.Share.share({title:name,files:[w.uri]});toast(t('saved'))}catch(e){if(!/cancel/i.test(String(e&&e.message||e)))toast(t('dlNA'))}return}
  const dl=await getDL();
  if(dl){try{await dl.save({filename:name,data});toast(t('saved'))}catch(err){toast(err&&err.code==='declined'?t('declined'):t('dlNA'))}return}
- try{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('dlNA'))}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove();toast(t('saved'));setTimeout(()=>URL.revokeObjectURL(a.href),4000)}catch(e){toast(t('dlNA'))}
 }
 $('mJson').onclick=async()=>{closeMenu();const o=JSON.parse(snap()),sm={};
  for(const k of new Set(S.channels.flatMap(c=>[c.sk,c.skOrig]).filter(Boolean))){try{const r=await IDB.get(k);if(r)sm[k]={name:r.name,b64:b64(r.data)}}catch(e){}}
  if(Object.keys(sm).length)o.samples=sm;
- saveFile('onda-proyecto.json',JSON.stringify(o))};
+ saveFile(slug(S.name||'onda-proyecto')+'.json',JSON.stringify(o))};
 $('mCopy').onclick=()=>{closeMenu();navigator.clipboard.writeText(JSON.stringify(S)).then(()=>toast(t('copied')),()=>toast(t('copyFail')))};
 $('mImport').onclick=()=>{closeMenu();$('importFile').click()};
 $('importFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const raw=JSON.parse(await f.text()),sm=raw&&raw.samples;if(raw)delete raw.samples;const o=valid(raw);if(!o)throw 0;
   if(sm&&typeof sm==='object')for(const k of Object.keys(sm)){try{const ab=unb64(sm[k].b64);BUF[k]=await decode(ab);SMISS.delete(k);IDB.put(k,{name:String(sm[k].name||''),data:ab}).catch(()=>{})}catch(e){}}
-  stop();mut(()=>S=o);loadStoredSamples(false);toast(t('imported'))}catch(err){toast(t('badFile'))}};
+  newProject(o,String(o.name||f.name.replace(/\.json$/i,'')).slice(0,40));toast(t('imported'))}catch(err){toast(t('badFile'))}};
 function loadLame(){return window.lamejs?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function encodeMp3(b){
  const enc=new lamejs.Mp3Encoder(2,b.sampleRate,192),cv=d=>{const o=new Int16Array(d.length);for(let i=0;i<d.length;i++)o[i]=clamp(d[i],-1,1)*32767;return o};
@@ -1023,20 +1050,87 @@ function encodeMp3(b){
  for(let i=0;i<L.length;i+=1152){const m=enc.encodeBuffer(L.subarray(i,i+1152),Rr.subarray(i,i+1152));if(m.length)out.push(new Uint8Array(m))}
  const f=enc.flush();if(f.length)out.push(new Uint8Array(f));return new Blob(out,{type:'audio/mpeg'});
 }
-$('mMp3').onclick=async()=>{
- closeMenu();let total,pl=playList;const cp=curPat();
- if(S.mode==='song'){const L=songLen();if(!L){toast(t('emptySong'));return}total=L*16}
+const slug=x=>String(x||'onda').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()||'onda';
+async function renderOut(){
+ let total,pl=playList;const cp=curPat();
+ if(S.mode==='song'){const L=songLen();if(!L){toast(t('emptySong'));return null}total=L*16}
  else if(S.mode==='live'&&S.live.length)total=Math.max(...S.live.map(id=>pat(id)?.len||16))*2;
  else{total=cp.len*Math.max(2,Math.ceil(64/cp.len));pl=g=>[{p:cp,s:g%cp.len}]}
  toast(t('rendering'),true);await new Promise(r=>setTimeout(r,30));
- try{
-  const sd=stepDur(),sr=44100,dur=total*sd+2.5,oc=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),en=new Engine(oc,false);en.sync();
-  for(let g=0;g<total;g++)scheduleStep(en,pl(g),g,.02+g*sd,false);
-  const buf=await oc.startRendering();toast(t('encoding'),true);
+ const sd=stepDur(),sr=44100,dur=total*sd+2.5,oc=new OfflineAudioContext(2,Math.ceil(dur*sr),sr),en=new Engine(oc,false);en.sync();
+ for(let g=0;g<total;g++)scheduleStep(en,pl(g),g,.02+g*sd,false);
+ return oc.startRendering();
+}
+const outName=ext=>slug(S.name||curPat().name)+(S.mode==='song'?'':'-'+slug(curPat().name))+'.'+ext;
+$('mMp3').onclick=async()=>{
+ closeMenu();
+ try{const buf=await renderOut();if(!buf)return;toast(t('encoding'),true);
   try{await loadLame()}catch(e){toast(t('libFail'));return}
-  await new Promise(r=>setTimeout(r,30));
-  await saveFile((curPat().name||'onda').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').toLowerCase()+'-onda.mp3',encodeMp3(buf));
+  await new Promise(r=>setTimeout(r,30));await saveFile(outName('mp3'),encodeMp3(buf));
  }catch(err){toast(String(err&&err.message||err))}
+};
+function encodeWav24(b){
+ const ch=b.numberOfChannels,n=b.length,ab=new ArrayBuffer(44+n*ch*3),v=new DataView(ab),u=new Uint8Array(ab),w=(o,x)=>{for(let i=0;i<x.length;i++)u[o+i]=x.charCodeAt(i)};
+ w(0,'RIFF');v.setUint32(4,36+n*ch*3,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
+ v.setUint32(24,b.sampleRate,true);v.setUint32(28,b.sampleRate*ch*3,true);v.setUint16(32,ch*3,true);v.setUint16(34,24,true);w(36,'data');v.setUint32(40,n*ch*3,true);
+ const d=[...Array(ch)].map((_,c)=>b.getChannelData(c));let o=44;
+ for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const x=Math.round(clamp(d[c][i],-1,1)*8388607);u[o]=x&255;u[o+1]=(x>>8)&255;u[o+2]=(x>>16)&255;o+=3}
+ return ab;
+}
+$('mWav').onclick=async()=>{
+ closeMenu();if(window.claude?.use){toast(t('wavNA'));return}
+ try{const buf=await renderOut();if(!buf)return;await saveFile(outName('wav'),new Blob([encodeWav24(buf)],{type:'audio/wav'}))}
+ catch(err){toast(String(err&&err.message||err))}
+};
+
+/* ---------- Proyectos ---------- */
+let pendDel=null,renId=null;
+function renderProjName(){const b=$('projName');if(b&&S)b.textContent=S.name||t('untitled')}
+function resetSession(){stop();U=[];R=[];LQ.clear();rollFor=null;pending=null}
+function newProject(st,name){saveNow();resetSession();curId=nid();st.name=name;S=st;saveNow();after();loadStoredSamples(false);closeProjects()}
+function openProject(id){
+ if(id===curId){closeProjects();return}
+ saveNow();const st=valid(PJ.get(id));if(!st){toast(t('badFile'));return}
+ resetSession();curId=id;S=st;LS.set('onda.current',id);after();loadStoredSamples(false);closeProjects();toast(t('openDone')+(S.name||t('untitled')));
+}
+function renderProjects(){
+ saveNow();const l=PJ.list().slice().sort((a,b)=>b.t-a.t);
+ $('projList').innerHTML=l.map(x=>{const cur=x.id===curId,d=new Date(x.t);
+  const when=d.toLocaleDateString(prefs.lang)+' '+d.toLocaleTimeString(prefs.lang,{hour:'2-digit',minute:'2-digit'});
+  const info=renId===x.id?`<input id="pjName" type="text" maxlength="40" value="${esc(x.name)}">`:`<b>${esc(x.name||t('untitled'))}</b><small>${cur?t('current')+' · ':''}${esc(when)}</small>`;
+  const acts=renId===x.id?`<button data-a="saveName" class="prim">${t('saveName')}</button>`
+   :`${cur?'':`<button data-a="open" class="prim">${t('open')}</button>`}<button data-a="ren">${t('rename')}</button><button data-a="dup">${t('dupCh')}</button><button data-a="del" class="${pendDel===x.id?'danger':''}"${l.length<2?' disabled':''}>${pendDel===x.id?t('confirmDel'):t('delPat')}</button>`;
+  return`<div class="prow${cur?' cur':''}" data-id="${esc(x.id)}"><div class="pinfo">${info}</div><div class="pact">${acts}</div></div>`}).join('');
+ if(renId){const i=$('pjName');if(i){i.focus();i.select()}}
+}
+function openProjects(){closeMenu();pendDel=null;renId=null;renderProjects();$('projDlg').hidden=false}
+function closeProjects(){$('projDlg').hidden=true;pendDel=null;renId=null}
+function commitRename(){
+ const i=$('pjName');if(!i||!renId)return;const name=i.value.trim().slice(0,40);
+ if(name){if(renId===curId){S.name=name;saveNow()}else{const st=PJ.get(renId);if(st){st.name=name;PJ.put(renId,st)}const l=PJ.list(),e=l.find(x=>x.id===renId);if(e){e.name=name;PJ.setList(l)}}}
+ renId=null;renderProjects();renderProjName();
+}
+$('projName').onclick=openProjects;$('mProjects').onclick=openProjects;
+$('projClose').onclick=closeProjects;
+$('projDlg').onclick=e=>{if(e.target.id==='projDlg')closeProjects()};
+$('pjNew').onclick=()=>{newProject(blank(true),t('newProjName')+' '+(PJ.list().length+1));toast(t('newDone'))};
+$('pjDemo').onclick=()=>{newProject(demo(),'Demo');toast(t('demoDone'))};
+$('pjImport').onclick=()=>$('importFile').click();
+$('projList').addEventListener('keydown',e=>{if(e.target.id==='pjName'){if(e.key==='Enter'){e.preventDefault();commitRename()}else if(e.key==='Escape'){e.stopPropagation();renId=null;renderProjects()}}});
+$('projList').onclick=e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.prow').dataset.id,a=b.dataset.a;
+ if(a!=='del')pendDel=null;
+ if(a==='open')openProject(id);
+ else if(a==='ren'){renId=id;renderProjects()}
+ else if(a==='saveName')commitRename();
+ else if(a==='dup'){saveNow();const st=id===curId?JSON.parse(snap()):PJ.get(id);if(!st)return;const nid2=nid(),l=PJ.list();
+  st.name=((st.name||t('untitled'))+' ('+t('copySuffix')+')').slice(0,40);PJ.put(nid2,st);l.unshift({id:nid2,name:st.name,t:Date.now()});PJ.setList(l);renderProjects()}
+ else if(a==='del'){
+  if(pendDel!==id){pendDel=id;renderProjects();return}
+  pendDel=null;const l=PJ.list().filter(x=>x.id!==id);if(!l.length)return;PJ.setList(l);PJ.del(id);
+  if(id===curId){const nx=l.slice().sort((x,y)=>y.t-x.t)[0];curId=null;resetSession();curId=nx.id;S=valid(PJ.get(nx.id))||blank(true);LS.set('onda.current',curId);after()}
+  renderProjects();toast(t('delDone'));loadStoredSamples(true);
+ }
 };
 
 /* ---------- Preferencias ---------- */
@@ -1074,7 +1168,11 @@ function toast(m,keep){const el=$('toast');el.textContent=m;el.hidden=false;clea
 
 /* ---------- Arranque ---------- */
 function boot(d){
- S=valid(d)||valid(LS.get('onda.project.v1',null))||demo();
+ let l=PJ.list();
+ if(!l.length){const old=valid(LS.get('onda.project.v1',null)),st=old||demo();st.name=st.name||(old?t('myProject'):'Demo');curId=nid();PJ.put(curId,st);l=[{id:curId,name:st.name,t:Date.now()}];PJ.setList(l);LS.set('onda.current',curId)}
+ if(!curId||!l.some(x=>x.id===curId))curId=l[0].id;
+ S=valid(d)||valid(PJ.get(curId))||demo();if(S.name==null)S.name='Demo';
+ if(window.claude?.use)$('mWav').hidden=true;
  window.claude?.hot?.snapshot?.(()=>S);
  applyLang();showView(view);updTransport();requestAnimationFrame(frame);loadStoredSamples(true);
  if(prefs.always||!LS.get('onda.toured',false))setTimeout(()=>tour(0),400);
