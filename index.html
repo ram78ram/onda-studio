@@ -182,9 +182,12 @@ main{flex:1;overflow:auto;padding:14px max(14px,env(safe-area-inset-left)) calc(
  header{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:4px;gap:4px 8px}
  .brand{font-size:15px}.logo{width:28px;height:18px}
  .tr{order:2;flex:1 1 auto}.tl{order:3}
- #vizw{height:40px}
+ html,body{height:auto}
+ body{min-height:100%;overflow:visible}
+ main{flex:none;overflow:visible}
+ #vizw{display:none}
  nav button{min-height:38px}
- #roll{height:max(220px,calc(100vh - 70px))}
+ #roll{height:max(220px,calc(100vh - 16px))}
  .alane{min-height:56px}
  .pads button{min-height:44px}
 }
