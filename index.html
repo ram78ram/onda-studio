@@ -2444,7 +2444,8 @@ async function syRefresh(){if(!SY.rt)return;if(SY.at&&SY.exp>Date.now()+60000)re
  if(!r.ok){if(r.status===400||r.status===401){SY.at=SY.rt=null;sySave();renderSync()}throw new Error('auth')}
  const j=await r.json();syTok(j)}
 function syTok(j){SY.at=j.access_token;SY.rt=j.refresh_token;SY.exp=Date.now()+(j.expires_in||3600)*1000;if(j.user){SY.uid=j.user.id;SY.email=j.user.email||SY.email}sySave()}
-async function sySendCode(email){await sbFetch('/auth/v1/otp',{method:'POST',auth:false,json:{email,create_user:true}});SY.email=email;sySave()}
+const SY_BACK='https://ram78ram.github.io/onda-studio/';
+async function sySendCode(email){await sbFetch('/auth/v1/otp?redirect_to='+encodeURIComponent(/^https:\/\/ram78ram\.github\.io\/onda-studio\//.test(location.href)?location.origin+location.pathname:SY_BACK),{method:'POST',auth:false,json:{email,create_user:true}});SY.email=email;sySave()}
 async function syVerifyLink(u){let q;try{q=new URL(u.trim()).searchParams}catch(e){return false}const th=q.get('token_hash')||q.get('token');if(!th)return false;
  const r=await sbFetch('/auth/v1/verify',{method:'POST',auth:false,json:{type:q.get('type')==='signup'?'signup':'magiclink',token_hash:th}});syTok(await r.json());return true}
 async function syFromHash(){const h=new URLSearchParams(location.hash.slice(1));if(!h.get('access_token')&&!h.get('error_description'))return;
