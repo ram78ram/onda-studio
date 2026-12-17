@@ -147,7 +147,7 @@ body.mlearn .mlsel{outline:3px solid #ffb02e!important}
 .atn .adel{width:30px;min-height:40px;padding:0}
 .lufs{font:600 13px Inter,sans-serif;color:var(--sk);font-variant-numeric:tabular-nums;display:grid;gap:2px}
 .lufs small{color:var(--mut);font-weight:500}
-.zoom{display:flex;gap:4px}
+.zoom{display:flex;gap:4px;align-items:center;margin-inline-start:auto}.zlbl{min-width:48px;text-align:center;font-size:12px;color:var(--mut)}#snapB.off{opacity:.45;text-decoration:line-through}.songw{touch-action:pan-x pan-y}
 .rbar{flex-wrap:nowrap;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .rbar>*{flex-shrink:0}
 .rbar .fld{white-space:nowrap}
@@ -306,7 +306,7 @@ body.mlearn .mlsel{outline:3px solid #ffb02e!important}
   <section class="view" id="v-song" hidden>
     <div class="bar"><span class="fld" data-i="brush"></span><div class="chips" id="chips"></div></div>
     <div class="card scroll"><div class="songw"><div class="songg" id="song"></div><div id="songPh" hidden></div></div></div>
-    <div class="bar" style="margin-top:12px"><button id="addTrack" class="prim" data-i="addTrack"></button><button id="libBtn2" data-i="libBtn"></button><button id="addAuto" data-i="addAuto"></button><button id="addBars" data-i="addBars"></button><div class="zoom"><button id="zOut" data-it="zOut">−</button><button id="zIn" data-it="zIn">+</button></div></div>
+    <div class="bar" style="margin-top:12px"><button id="addTrack" class="prim" data-i="addTrack"></button><button id="libBtn2" data-i="libBtn"></button><button id="addAuto" data-i="addAuto"></button><button id="addBars" data-i="addBars"></button><div class="zoom"><button id="snapB" data-it="snapT">🧲</button><button id="zFit" data-it="zFitT">↔</button><button id="zOut" data-it="zOut">−</button><span id="zLbl" class="zlbl"></span><button id="zIn" data-it="zIn">+</button></div></div>
     <div class="card" id="clipPanel" hidden style="margin-top:12px"></div>
     <p class="hint" data-i="songHint"></p>
     <p class="hint" data-i="audioHint"></p>
@@ -508,7 +508,7 @@ loopRec:'Grabación en loop',loopOff:'Apagada',bar1:'compás',barsN:'compases',l
 fx_veq:'Ecualizador de voz',fx_deess:'De-esser',fx_delay:'Delay (eco)',fx_reverb:'Reverb',fx_tune:'Autotune (en vivo)',fx_pitch:'Cambio de tono',fx_gate:'Puerta de ruido',fx_robot:'Robot',fxLc:'Corte de graves (Hz)',fxBody:'Cuerpo 200 Hz (dB)',fxMud:'Nasal 700 Hz (dB)',fxPres:'Presencia 3.5 kHz (dB)',fxAir:'Aire 11 kHz (dB)',fxFreq:'Frecuencia (Hz)',fxAmt:'Intensidad',fxTime:'Tiempo',fxPP:'Rebote izq./der.',fxDecay:'Duración (s)',fxPre:'Pre-delay (s)',fxSpeed:'Suavidad (0 = robótico)',fxSemi:'Semitonos',nn_0:'Do (C)',nn_1:'Do# (C#)',nn_2:'Re (D)',nn_3:'Re# (D#)',nn_4:'Mi (E)',nn_5:'Fa (F)',nn_6:'Fa# (F#)',nn_7:'Sol (G)',nn_8:'Sol# (G#)',nn_9:'La (A)',nn_10:'La# (A#)',nn_11:'Si (B)','dt_1/16':'1/16','dt_1/8':'1/8','dt_1/8d':'1/8 con puntillo','dt_1/4':'1/4','dt_1/4d':'1/4 con puntillo','dt_1/2':'1/2',vs_tpain:'Autotune marcado',vs_clean:'Voz limpia pro',vs_echo:'Eco de estadio',vs_chip:'Ardilla',vs_monster:'Monstruo',vs_robot:'Robot',vs_mega:'Megáfono',
 takes:'Tomas',takeN:'Toma',takeDel:'Borrar esta toma',takesHint:'Cada vez que grabas desde el mismo punto se guarda una toma nueva. Para juntar partes de varias tomas, divide el clip y elige una toma distinta en cada trozo.',takeAdded:'Toma nueva guardada:',countIn:'Cuenta atrás',ci0:'Sin cuenta atrás',ci1:'1 compás',ci2:'2 compases',vStyle:'Estilo de voz',vsPick:'Elegir estilo…',vs_pop:'Pop brillante',vs_radio:'Radio',vs_phone:'Teléfono',vs_wide:'Doble ancho (chorus)',vs_lofi:'Lo-fi',vs_hall:'Sala grande',vs_dry:'Sin efectos',styleDone:'Estilo aplicado: ',harmTitle:'Armonías y doblaje',harmBtn:'Crear pista',harmHint:'Crea una pista nueva a partir de esta voz, afinada a la tonalidad. El doblaje simula que grabaste la misma voz dos veces.',harmWork:'Creando armonía…',harmDone:'Pista de armonía creada',key:'Tonalidad',keyAuto:'Automática',scale:'Escala',sc_chromatic:'Cromática',sc_major:'Mayor',sc_minor:'Menor',sc_pentmin:'Pentatónica menor',sc_pentmaj:'Pentatónica mayor',tamt:'Afinación automática','h_third+':'Tercera arriba','h_third-':'Tercera abajo','h_fifth+':'Quinta arriba','h_oct+':'Octava arriba','h_oct-':'Octava abajo',h_double:'Doblaje',tspd:'Naturalidad',des:'De-esser (eses)',procHint:'Procesar voz parte siempre de la grabación original: quita ruido, aclara, afina y suaviza las eses. Pon un control en 0 para saltarte ese paso. Naturalidad en 0 da el efecto robótico.',keyFound:'Tonalidad detectada: ',
 track:'Pista',addBars:'Añadir 8 compases',
-addTrack:'+ Pista de audio',audioTrack:'Audio',zIn:'Acercar',zOut:'Alejar',audioHint:'Pistas de audio: graba tu voz o arrastra archivos de audio aquí. Mueve los clips arrastrándolos, recorta desde los bordes y tócalos para ver sus opciones. Suenan en modo Canción.',
+snapT:'Imán: encaja los clips a la cuadrícula (tócalo para moverlos libremente)',zFitT:'Ver toda la canción',snapOnMsg:'Imán encendido: los clips encajan en la cuadrícula.',snapOffMsg:'Imán apagado: mueve los clips libremente para emparejarlos.',addTrack:'+ Pista de audio',audioTrack:'Audio',zIn:'Acercar',zOut:'Alejar',audioHint:'Pistas de audio: graba tu voz o arrastra archivos de audio aquí. Mueve los clips arrastrándolos, recorta desde los bordes y tócalos para ver sus opciones. Suenan en modo Canción. Acerca o aleja con + y −, con Ctrl + rueda del ratón o pellizcando con dos dedos; apaga el imán 🧲 para emparejar con precisión.',
 trackTitle:'Pista de audio',recHere:'Grabar en esta pista',recHint:'Graba desde el marcador de inicio de la canción, en modo Canción, con la base sonando. Usa audífonos. Si quedó un poco desfasado, corrígelo con Ajuste fino en el clip.',loadAudio:'Cargar audio',fxBtn:'Efectos',delTrack:'Borrar pista',
 clipTitle:'Clip',gain:'Volumen',fadeIn:'Fundido de entrada (s)',fadeOut:'Fundido de salida (s)',nudge:'Ajuste fino (s)',split:'Dividir',splitHint:'Divide en el cabezal si está sobre el clip; si no, a la mitad.',dupClip:'Duplicar',delClip:'Borrar clip',recording:'Grabando…',noAudio:'Pista vacía: graba o carga audio',
 fxTitle:'Efectos',fxAdd:'Añadir efecto',fxNone:'Sin efectos. Añade uno: se aplican de arriba hacia abajo.',fx_eq:'Ecualizador',fx_comp:'Compresor',fx_sat:'Saturación',fx_filter:'Filtro',fx_chorus:'Chorus',fx_crush:'Bitcrusher',
@@ -596,7 +596,7 @@ fx_veq:'Vocal EQ',fx_deess:'De-esser',fx_delay:'Delay (echo)',fx_reverb:'Reverb'
 takes:'Takes',takeN:'Take',takeDel:'Delete this take',takesHint:'Each time you record from the same point, a new take is kept. To combine parts of several takes, split the clip and pick a different take in each piece.',takeAdded:'New take saved:',countIn:'Count-in',ci0:'No count-in',ci1:'1 bar',ci2:'2 bars',vStyle:'Vocal style',vsPick:'Choose a style…',vs_pop:'Bright pop',vs_radio:'Radio',vs_phone:'Phone',vs_wide:'Wide double (chorus)',vs_lofi:'Lo-fi',vs_hall:'Big hall',vs_dry:'No effects',styleDone:'Style applied: ',harmTitle:'Harmonies and doubling',harmBtn:'Create track',harmHint:'Creates a new track from this vocal, tuned to the key. Doubling simulates recording the same vocal twice.',harmWork:'Creating harmony…',harmDone:'Harmony track created',
 key:'Key',keyAuto:'Automatic',scale:'Scale',sc_chromatic:'Chromatic',sc_major:'Major',sc_minor:'Minor',sc_pentmin:'Minor pentatonic',sc_pentmaj:'Major pentatonic',tamt:'Auto-tune','h_third+':'Third above','h_third-':'Third below','h_fifth+':'Fifth above','h_oct+':'Octave above','h_oct-':'Octave below',h_double:'Double',tspd:'Naturalness',des:'De-esser',procHint:'Process vocals always starts from the original recording: removes noise, adds clarity, tunes and softens the S sounds. Set a control to 0 to skip that step. Naturalness at 0 gives the robotic effect.',keyFound:'Detected key: ',
 track:'Track',addBars:'Add 8 bars',
-addTrack:'+ Audio track',audioTrack:'Audio',zIn:'Zoom in',zOut:'Zoom out',audioHint:'Audio tracks: record your vocals or drag audio files here. Drag clips to move them, trim from the edges, and tap them for options. They play in Song mode.',
+snapT:'Magnet: clips snap to the grid (tap to move them freely)',zFitT:'Fit the whole song',snapOnMsg:'Magnet on: clips snap to the grid.',snapOffMsg:'Magnet off: move clips freely to line them up.',addTrack:'+ Audio track',audioTrack:'Audio',zIn:'Zoom in',zOut:'Zoom out',audioHint:'Audio tracks: record your vocals or drag audio files here. Drag clips to move them, trim from the edges, and tap them for options. They play in Song mode. Zoom with + and −, Ctrl + mouse wheel, or a two-finger pinch; turn off the magnet 🧲 to line things up precisely.',
 trackTitle:'Audio track',recHere:'Record on this track',recHint:'Records from the song’s start marker, in Song mode, with the beat playing. Wear headphones. If it ends up slightly off, fix it with Fine offset on the clip.',loadAudio:'Load audio',fxBtn:'Effects',delTrack:'Delete track',
 clipTitle:'Clip',gain:'Volume',fadeIn:'Fade in (s)',fadeOut:'Fade out (s)',nudge:'Fine offset (s)',split:'Split',splitHint:'Splits at the playhead if it is over the clip; otherwise in the middle.',dupClip:'Duplicate',delClip:'Delete clip',recording:'Recording…',noAudio:'Empty track: record or load audio',
 fxTitle:'Effects',fxAdd:'Add effect',fxNone:'No effects. Add one: they run from top to bottom.',fx_eq:'Equalizer',fx_comp:'Compressor',fx_sat:'Saturation',fx_filter:'Filter',fx_chorus:'Chorus',fx_crush:'Bitcrusher',
@@ -1429,7 +1429,7 @@ function renderInst(){
  h+=`</div><div class="bar" style="margin:12px 0 0"><button id="prevBtn">${t('preview')}</button><button id="dupBtn">${t('dupCh')}</button><button id="delBtn">${t('delCh')}</button></div>`;
  el.innerHTML=h;if(c.slices||c.type==='sampler')drawChop(c);
 }
-const ZOOMS=[36,56,90,140,220];let zoom=clamp(LS.get('onda.zoom',1),0,ZOOMS.length-1);
+const ZOOMS=[20,36,56,90,140,220,360,600,1000,1600];let zoom=clamp(LS.get('onda.zoom2',LS.get('onda.zoom',1)+1),0,ZOOMS.length-1);
 const bw=()=>ZOOMS[zoom],pitch=()=>bw()+4,stepPx=()=>pitch()/16;
 let selT=null,selC=null;
 const PEAKS={};
@@ -1438,7 +1438,7 @@ function peaks(sk){const b=BUF[sk];if(!b)return null;if(PEAKS[sk])return PEAKS[s
  for(let i=0;i<n;i++){let m=0;const e=Math.min(b.length,(i+1)*B);for(const d of chs)for(let j=i*B;j<e;j+=2){const v=d[j]<0?-d[j]:d[j];if(v>m)m=v}o[i]=m}
  return PEAKS[sk]={o,r:b.sampleRate/B};}
 function drawClip(cv,cl,color){
- const P=peaks(cl.sk),d=devicePixelRatio||1,w=Math.min(8000,Math.max(1,Math.round(cv.clientWidth*d))),h=Math.max(1,Math.round(cv.clientHeight*d));
+ const P=peaks(cl.sk),d=devicePixelRatio||1,w=Math.min(16000,Math.max(1,Math.round(cv.clientWidth*d))),h=Math.max(1,Math.round(cv.clientHeight*d));
  if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;const x=cv.getContext('2d');x.clearRect(0,0,w,h);if(!P)return;
  x.fillStyle=color;const mid=h/2+4*d,amp=(h/2-6*d)*Math.min(1.6,cl.gain??1);
  for(let i=0;i<w;i++){const t0=(cl.off||0)+i/w*cl.dur,t1=(cl.off||0)+(i+1)/w*cl.dur,a=Math.floor(t0*P.r),bb=Math.max(a+1,Math.floor(t1*P.r));let m=0;
@@ -1465,7 +1465,7 @@ function renderSong(){
   h+=`<div class="alane" data-a="${a.id}" style="grid-column:span ${bars}"><canvas></canvas></div>`;
  }
  $('song').style.cssText=cols;$('song').innerHTML=h;
- renderSongLanes();drawAutos();renderClipPanel();
+ renderSongLanes();drawAutos();renderClipPanel();zoomLbl();
 }
 function renderSongLanes(){const sd=stepDur(),sp=stepPx();$('song').querySelectorAll('.clip').forEach(el=>{const tr=trById(el.dataset.t),cl=tr&&tr.clips.find(c=>c.id===el.dataset.c);if(!cl)return;
  el.style.left=(cl.st*sd+(cl.nudge||0))/sd*sp+'px';el.style.width=Math.max(8,cl.dur/sd*sp)+'px';drawClip(el.querySelector('canvas'),cl,tr.color)})}
@@ -1980,8 +1980,25 @@ function endAuto(){if(!adrag)return;const d=adrag;adrag=null;if(!d.created&&!d.m
 $('song').addEventListener('pointerup',endAuto);$('song').addEventListener('pointercancel',endAuto);
 $('song').addEventListener('change',e=>{const el=e.target;if(el.dataset.auto){const a=S.auto.find(x=>x.id===el.dataset.auto);if(a)mut(()=>a.k=el.value)}});
 $('addTrack').onclick=()=>mut(()=>{const tr=newTrack();selT=tr.id;selC=null});
-$('zIn').onclick=()=>{zoom=Math.min(ZOOMS.length-1,zoom+1);LS.set('onda.zoom',zoom);renderSong()};
-$('zOut').onclick=()=>{zoom=Math.max(0,zoom-1);LS.set('onda.zoom',zoom);renderSong()};
+const songSc=()=>$('song').closest('.scroll');
+function zoomLbl(){const l=$('zLbl');if(l)l.textContent=Math.round(bw()/56*100)+'%';$('zIn').disabled=zoom>=ZOOMS.length-1;$('zOut').disabled=zoom<=0;
+ const sb=$('snapB');if(sb){sb.classList.toggle('off',!!prefs.snapOff);sb.setAttribute('aria-pressed',String(!prefs.snapOff))}}
+function setZoom(z,ax){z=clamp(z,0,ZOOMS.length-1);if(z===zoom)return;const sc=songSc(),g=$('song'),gx=g.getBoundingClientRect().left-sc.getBoundingClientRect().left+sc.scrollLeft,
+  hd=g.querySelector('.bh')?g.querySelector('.bh').offsetLeft:0,a=ax==null?sc.clientWidth/2:ax,pos=(sc.scrollLeft+a-gx-hd)/pitch();
+ zoom=z;LS.set('onda.zoom2',zoom);renderSong();const hd2=g.querySelector('.bh')?g.querySelector('.bh').offsetLeft:0;sc.scrollLeft=Math.max(0,pos*pitch()+gx+hd2-a);zoomLbl()}
+$('zIn').onclick=()=>setZoom(zoom+1);$('zOut').onclick=()=>setZoom(zoom-1);
+$('zFit').onclick=()=>{const sc=songSc(),g=$('song'),hd=g.querySelector('.bh')?g.querySelector('.bh').offsetLeft:90,avail=sc.clientWidth-hd-24,
+  used=Math.max(4,Math.ceil(Math.max(...S.tracks.flatMap(tr=>tr.clips.map(c=>(c.st*stepDur()+(c.nudge||0)+c.dur)/stepDur()/16)),...S.song.map(r=>{let m=0;r.forEach((v,i)=>{if(v)m=i+1});return m}),1)));
+  let z=0;for(let i=0;i<ZOOMS.length;i++)if(used*(ZOOMS[i]+4)<=avail)z=i;setZoom(z,0);sc.scrollLeft=0};
+$('snapB').onclick=()=>{prefs.snapOff=!prefs.snapOff;savePrefs();zoomLbl();toast(t(prefs.snapOff?'snapOffMsg':'snapOnMsg'))};
+$('song').closest('.scroll').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const sc=songSc(),a=e.clientX-sc.getBoundingClientRect().left;
+ songWheel=(songWheel||0)+e.deltaY;if(Math.abs(songWheel)<(e.ctrlKey&&!e.metaKey&&Math.abs(e.deltaY)<20?18:40))return;setZoom(zoom+(songWheel<0?1:-1),a);songWheel=0},{passive:false});
+let songWheel=0,pinch=null;
+$('song').closest('.scroll').addEventListener('touchstart',e=>{if(e.touches.length===2){if(cdrag){cdrag.el.style.left='';endClipDragCancel()}const[a,b]=e.touches;pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}}},{passive:true});
+$('song').closest('.scroll').addEventListener('touchmove',e=>{if(!pinch||e.touches.length!==2)return;e.preventDefault();const[a,b]=e.touches,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=d/pinch.d,
+  mx=(a.clientX+b.clientX)/2-songSc().getBoundingClientRect().left;if(r>1.3){setZoom(zoom+1,mx);pinch.d=d}else if(r<.77){setZoom(zoom-1,mx);pinch.d=d}},{passive:false});
+$('song').closest('.scroll').addEventListener('touchend',e=>{if(e.touches.length<2)pinch=null});
+function endClipDragCancel(){if(!cdrag)return;const d=cdrag;cdrag=null;if(d.moved){Object.assign(d.cl,{st:d.st,off:d.off,dur:d.dur,nudge:d.nu})}renderSong()}
 function syncTake(cl){if(!cl.takes||!cl.takes.length)return;const q=cl.takes[cl.tk|0];if(q){q.sk=cl.sk;q.name=cl.name;if(cl.skOrig)q.skOrig=cl.skOrig;else delete q.skOrig}}
 function useTake(cl,i){syncTake(cl);const a=cl.takes[cl.tk|0],b=cl.takes[i];if(!b)return;
  const trim=(cl.off||0)-(a?a.base||0:0),bd=BUF[b.sk]?BUF[b.sk].duration:1e9;cl.tk=i;cl.sk=b.sk;cl.name=b.name;if(b.skOrig)cl.skOrig=b.skOrig;else delete cl.skOrig;
@@ -2005,14 +2022,15 @@ $('song').addEventListener('pointerdown',e=>{
  if(!el){const ln=e.target.closest('.lane');if(ln&&e.button===0){selT=ln.dataset.t;selC=null;renderSong()}return}
  if(e.button!==0)return;const tr=trById(el.dataset.t),cl=tr&&tr.clips.find(c=>c.id===el.dataset.c);if(!cl)return;
  e.preventDefault();const mode=e.target.classList.contains('eL')?'L':e.target.classList.contains('eR')?'R':'M';
- cdrag={el,tr,cl,mode,x0:e.clientX,st:cl.st,off:cl.off||0,dur:cl.dur,before:snap(),moved:false};try{el.setPointerCapture(e.pointerId)}catch(_){}
+ cdrag={el,tr,cl,mode,x0:e.clientX,st:cl.st,off:cl.off||0,dur:cl.dur,nu:cl.nudge||0,before:snap(),moved:false};try{el.setPointerCapture(e.pointerId)}catch(_){}
 });
 $('song').addEventListener('pointermove',e=>{
- if(!cdrag)return;const{cl,mode}=cdrag,sd=stepDur(),ds=Math.round((e.clientX-cdrag.x0)/stepPx());if(!ds&&!cdrag.moved)return;cdrag.moved=true;
+ if(!cdrag||pinch)return;const{cl,mode}=cdrag,sd=stepDur(),free=!!prefs.snapOff!==!!e.altKey,dx=e.clientX-cdrag.x0,ds=Math.round(dx/stepPx());
+ if(!cdrag.moved&&(free?Math.abs(dx)<3:!ds))return;cdrag.moved=true;
  const b=BUF[cl.sk],bd=b?b.duration:cdrag.off+cdrag.dur;
- if(mode==='M')cl.st=Math.max(0,cdrag.st+ds);
+ if(mode==='M'){if(free){const tt=Math.max(0,cdrag.st*sd+cdrag.nu+dx/stepPx()*sd);cl.st=Math.round(tt/sd);cl.nudge=+(tt-cl.st*sd).toFixed(4)}else{cl.st=Math.max(0,cdrag.st+ds);cl.nudge=cdrag.nu}}
  else if(mode==='L'){const lo=Math.max(-cdrag.st,Math.ceil(-cdrag.off/sd-1e-9)),hi=Math.floor((cdrag.dur-.05)/sd);const d=clamp(ds,lo,hi);cl.st=cdrag.st+d;cl.off=cdrag.off+d*sd;cl.dur=cdrag.dur-d*sd}
- else cl.dur=clamp(cdrag.dur+ds*sd,.05,bd-cdrag.off);
+ else cl.dur=clamp(cdrag.dur+(free?dx/stepPx()*sd:ds*sd),.05,bd-cdrag.off);
  const sp=stepPx();cdrag.el.style.left=(cl.st*sd+(cl.nudge||0))/sd*sp+'px';cdrag.el.style.width=Math.max(8,cl.dur/sd*sp)+'px';
 });
 function endClipDrag(e){
